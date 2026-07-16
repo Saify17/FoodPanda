@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Food Panda</title>
+    <link rel="icon" type="image/x-icon" href="src/images/favicon-32x32.png"/>
+</head>
+<body class="">
+    
+    <header class="bg-white shadow-md sticky top-0 z-50  shrink-0 h-18">
+        <div class="upperHead hidden lg:flex  justify-between py-2 pt-6 px-4 md:px-8 lg:px-16   h-14  items-center">
+          
+        <div class="headSection h-auto flex items-center cursor-pointer"><a href="index.html"><img src="src/images/logo.png" class="w-20 md:w-28 lg:w-40 h-full object-cover  "></a> </div>
+        <div class="headSection mx-4 xl:mx-22 rounded-lg px-3 py-2 cursor-pointer hover:bg-gray-100 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95 "><i class="fa-solid fa-location-dot mx-2"></i><span class="text-sm">New Address Select Your Address</span></div>
+
+        <div class="3things flex items-center gap-2 text-sm ">
+
+
+
+
+          <div id="desktopLoginBtn" class="headSection cursor-pointer border px-3 py-1 text-center rounded-lg  hover:pointer hover:bg-gray-100 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95">Login</div>
+          <div id="desktopSignUpBtn" class="headSection cursor-pointer bg-pink-600 text-white px-3 py-1  text-center rounded-lg  hover:pointer hover:bg-pink-700 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95 border-2  border-pink-600 hover:border-pink-700">Sign Up for free delivery</div>
+          
+          
+          
+          
+          
+          <div class="relative inline-block text-left">
+            <div  id="drop-down" class="headSection flex items-center gap-2  border-gray-300 rounded-lg px-4 py-1 cursor-pointer hover:bg-gray-100 select-none "><i class="fa-solid fa-globe"></i> <span>EN</span><i class="fa-solid fa-angle-down text-pink-500"></i></div>
+            <!-- drop down thing -->
+        <div id="drop-downBtn" class=" hidden absolute left-0 mt-2 w-32 bg-white rounded-md shadow-lg border border-gray-100 z-10">
+            <div class="flex flex-col p-1">
+                <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">English <i class="fa-regular fa-square-check text-pink-500"></i></button>
+                <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Urdu   </button>
+                
+            </div>
+        </div>
+        </div>
+
+        </div>
+
+      
+        <div id="headerCartBtnDesktop" class="js-cart-trigger headSection relative cursor-not-allowed bg-gray-50 px-4 py-1 hover:bg-gray-100 rounded-lg"><i class="fa-solid fa-bag-shopping fa-lg text-black"></i><span class="js-cart-badge hidden absolute -top-1 -right-1 bg-pink-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span></div>
+        
+
+        </div>
+
+
+
+                       <!-- header for mobile app -->
+<div class="mobileHead lg:hidden bg-white w-full  pt-4 pb-2 md:px-6 md:pl-12 px-2 pl-6 flex flex-col border-b border-gray-100">
+  
+  <div class="flex justify-between items-center w-full h-12">
+    
+    <div id="mobileProfileBtn" class="w-9 h-9 flex items-center justify-start cursor-pointer text-gray-700 hover:text-pink-600 transition-colors">
+      <i class="fa-regular fa-user text-xl"></i>
+    </div>
+
+    <div class="flex items-center justify-center cursor-pointer">
+      <a href="index.html"><img src="src/images/logo.png" class="w-40 lg:w-40 h-full object-cover    "></a>
+    </div>
+
+    <div id="headerCartBtnMobile" class="js-cart-trigger relative w-9 h-9 bg-gray-50 hover:bg-gray-100 flex items-center justify-center rounded-full cursor-pointer transition-colors">
+      <i class="fa-solid fa-bag-shopping text-gray-600 text-sm"></i>
+      <span class="js-cart-badge hidden absolute -top-1 -right-1 bg-pink-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+    </div>
+
+  </div>
+
+  <div class="w-full flex justify-center items-center mt-2.5">
+    
+    <div class="flex items-center gap-1.5 py-1 px-3 rounded-full hover:bg-gray-50 active:scale-98 cursor-pointer text-gray-800 transition-all duration-150">
+      <i class="fa-solid fa-location-dot text-pink-500 text-sm"></i>
+      <span class="text-md  font-semibold tracking-tight">Select your address</span>
+      <i class="fa-solid fa-angle-down text-pink-500 text-xs"></i>
+    </div>
+
+  </div>
+
+</div>
+
+
+        
+                                                        <!-- navigation bar -->
+
+
+<script>
+  
+</script>
+
+
+      
+
+    
+    </header>
+
+                                                <!-- form for DESKtopppp pop up -->
+<div id="loginModal2" class="Parent-Form  flex fixed top-0 left-0 w-full h-full bg-black/50 z-50 items-center hidden  justify-center p-4 ">
+
+<div class="wrapper m-2  bg-gray-800 flex rounded-2xl  w-[900px] h-[560px] justify-center ">
+
+
+
+
+
+    <div id="form1" class="bg-gray-800 w-[500px] h-[580px]   flex flex-col m-auto my-auto  relative  rounded-l-2xl p-6 py-20  align-center ">
+        
+       <div class="flex flex-col items-center justify-center gap-4">
+        <div class="bg-white w-48 h-48 flex justify-center align-center rounded-2xl"><img src="src/images/download.png" class="object-cover"/>
+
+        </div>
+
+
+        <div class="ratings text-xl font-bold text-white">
+        4.3 on 4.8M+ ratings
+       </div>
+
+       <div class="Download text-3xl font-bold text-white text-center px-3 py-3">
+        Download the App for 50% Off your first order
+       </div>
+
+       <div class="ratings text-xl font-bold text-white flex gap-1.5">
+        <button class="bg-white text-gray-700 font-bold  py-2 px-3 rounded-lg d hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center">App Store</button>
+         <button class="bg-white text-gray-700 font-bold  py-2 px-3 rounded-lg d hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center">Play Store</button>
+     
+    </div>
+
+       
+
+       </div>
+
+
+       
+      
+
+
+    </div>
+
+
+
+
+
+    <div id="form2" class="bg-white w-[500px] h-[580px]   flex flex-col m-auto my-auto p-9 relative rounded-r-2xl">
+        
+        <button id="closeFormDesktop" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-grey-100 transition-colors">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-gray-900 mt-2 ">Welcome!</h2>
+        <p class=" text-gray-600 mt-1">Sign up or log in to continue</p>
+        <div class="flex flex-col gap-3.5 w-full mt-4">
+                    <button class="bg-blue-500 text-white text-md py-2 px-3 rounded-lg font-semibold hover:bg-blue-400 cursor-pointer transition-colors shadow-sm ">Continue with Facebook</button>
+                    <button class="bg-white text-gray-700 text-md py-2 px-3 rounded-lg font-semibold hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center"><img src="src/images/google.png" class="h-4"/><span>Continue with Google</span> </button>
+                     <button class="bg-black text-white text-md py-2 px-3 rounded-lg font-semibold  cursor-pointer transition-colors shadow-sm ">Continue with Apple</button>
+
+        </div>
+
+        <div class="flex items-center my-6">
+      <div class="flex-1 border-t border-gray-200"></div>
+      <span class="px-3 text-xs text-gray-400 font-medium tracking-wide uppercase">or</span>
+      <div class="flex-1 border-t border-gray-200"></div>
+    </div>
+
+
+            <div class="flex flex-col gap-3.5 w-full mt-1">
+                    <button class="bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm ">Login</button>
+                    <button class="bg-white text-gray-700 text-md py-3 px-3  rounded-lg font-semibold hover:bg-pink-50 cursor-pointer transition-colors shadow-sm border border-gray-300 ">Sign Up</button>
+                    <p class="text-[13px]">By signing up, you agree to our Terms and Conditions and Privacy Policy.</p>
+                </div>
+             
+
+
+    </div>
+
+
+
+
+
+
+</div>
+
+
+  
+
+
+
+</div>
+
+
+
+
+
+                                          <!-- login sign up form -->
+<div id="authInputModal" class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+  
+  <div class="bg-white w-full max-w-[450px] rounded-2xl p-6 md:p-9 relative shadow-xl transform transition-all">
+    
+    <button id="closeAuthInputForm" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-gray-100 transition-colors cursor-pointer">
+      <i class="fa-solid fa-xmark text-sm"></i>
+    </button>
+
+    <h2 id="authFormTitle" class="text-2xl font-bold text-gray-900 mt-2">Login</h2>
+    <p id="authFormSubtitle" class="text-gray-600 mt-1 mb-6 text-sm">Please enter your details to proceed</p>
+
+    <div class="flex flex-col gap-4 w-full">
+      
+      <div id="nameFieldContainer" class="flex flex-col gap-1 hidden">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Full Name</label>
+        <input type="text" id="authNameInput" placeholder="John Doe" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Email Address</label>
+        <input type="email" id="authEmailInput" placeholder="example@mail.com" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Password</label>
+        <input type="password" id="authPasswordInput" placeholder="••••••••" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <p id="authTermsText" class="text-[12px] text-gray-500 leading-relaxed hidden mt-1">
+        By signing up, you agree to our Terms and Conditions and Privacy Policy.
+      </p>
+
+      <button id="authSubmitActionButton" class="w-full bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm mt-2">
+        Continue
+      </button>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+                                               <!-- form for MOBILE pop up -->
+
+    <div id="loginModal" class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 flex items-center hidden lg:hidden justify-center p-4 ">
+
+    <div id="form" class="bg-white w-full max-w-[420px] h-full max-h-[580px] rounded-2xl flex flex-col m-auto my-auto p-9 relative">
+        
+        <button id="closeFormMobile" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-grey-100 transition-colors">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-gray-900 mt-2 ">Welcome!</h2>
+        <p class=" text-gray-600 mt-1">Sign up or log in to continue</p>
+        <div class="flex flex-col gap-3.5 w-full mt-4">
+                    <button class="bg-blue-500 text-white text-md py-2 px-3 rounded-lg font-semibold hover:bg-blue-400 cursor-pointer transition-colors shadow-sm ">Continue with Facebook</button>
+                    <button class="bg-white text-gray-700 text-md py-2 px-3 rounded-lg font-semibold hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center"><img src="src/images/google.png" class="h-4"/><span>Continue with Google</span> </button>
+                     <button class="bg-black text-white text-md py-2 px-3 rounded-lg font-semibold  cursor-pointer transition-colors shadow-sm ">Continue with Apple</button>
+
+        </div>
+
+        <div class="flex items-center my-6">
+      <div class="flex-1 border-t border-gray-200"></div>
+      <span class="px-3 text-xs text-gray-400 font-medium tracking-wide uppercase">or</span>
+      <div class="flex-1 border-t border-gray-200"></div>
+    </div>
+
+
+            <div class="flex flex-col gap-3.5 w-full mt-1">
+                    <button class="bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm ">Login</button>
+                    <button class="bg-white text-gray-700 text-md py-3 px-3  rounded-lg font-semibold hover:bg-pink-50 cursor-pointer transition-colors shadow-sm border border-gray-300 ">Sign Up</button>
+                    <p class="text-[13px]">By signing up, you agree to our Terms and Conditions and Privacy Policy.</p>
+                </div>
+
+
+
+    </div>
+
+</div>
+
+
+
+
+                                                <!-- Main body -->
+
+
+<!-- MAIN CHECKOUT SECTION                        -->
+    <!-- ========================================== -->
+    <div class="max-w-7xl mx-auto py-8 px-4 md:px-8 lg:px-16 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- LEFT: Cart Items Summary -->
+        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h1 class="text-2xl font-bold mb-6 border-b border-gray-200 pb-4">Order Summary</h1>
+            <div id="checkoutItemsContainer" class="space-y-4 max-h-[400px] overflow-y-auto">
+                <!-- Items will be injected here -->
+            </div>
+            <div id="checkoutTotalContainer" class="mt-6 bg-gray-50 p-4 rounded-lg space-y-2 border-t border-gray-200 pt-4">
+                <!-- Totals will be injected here -->
+            </div>
+        </div>
+
+        <!-- RIGHT: Delivery Details & Place Order -->
+        <div class="lg:col-span-1 bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-fit">
+            <h2 class="text-xl font-bold mb-6">Delivery Details</h2>
+            
+            <form id="checkoutForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Phone Number</label>
+                    <input type="tel" id="checkoutPhone" placeholder="+92 3XX XXXXXXX" required
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Delivery Address</label>
+                    <textarea id="checkoutAddress" rows="3" placeholder="Street, Sector, City..." required
+                              class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors resize-none"></textarea>
+                </div>
+                
+                <button type="submit" class="w-full bg-pink-600 text-white font-bold py-3 rounded-lg hover:bg-pink-700 transition active:scale-95 shadow-sm mt-4">
+                    Place Order
+                </button>
+                <p class="text-[10px] text-gray-500 text-center mt-2">By placing this order, you agree to our Terms and Conditions.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Include your footer and scripts -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkoutItemsContainer = document.getElementById('checkoutItemsContainer');
+        const checkoutTotalContainer = document.getElementById('checkoutTotalContainer');
+        const checkoutForm = document.getElementById('checkoutForm');
+
+        const cart = JSON.parse(localStorage.getItem('fp_cart')) || [];
+
+        if (cart.length === 0) {
+            checkoutItemsContainer.innerHTML = `
+                <div class="text-center py-10">
+                    <i class="fa-regular fa-face-frown text-6xl text-gray-300 mb-4 block"></i>
+                    <h3 class="text-lg font-bold text-gray-600">Your cart is empty</h3>
+                    <a href="index3.html" class="text-pink-600 hover:underline mt-2 inline-block">Go back to Pandamart</a>
+                </div>
+            `;
+            checkoutTotalContainer.innerHTML = '';
+            return;
+        }
+
+        // --- Build order summary ---
+        let html = '';
+        let subtotal = 0;
+        const DISCOUNT = 0;
+        const SERVICE_FEE = 19.99;
+        const CONTAINER_CHARGES = 40;
+        const DELIVERY_FEE = 0;
+
+        cart.forEach(item => {
+            const totalPrice = item.price * item.quantity;
+            subtotal += totalPrice;
+            html += `
+                <div class="flex justify-between items-start border-b border-gray-200 pb-3 mb-3">
+                    <div class="flex gap-3">
+                        <div class="w-12 h-12 bg-gray-50 rounded-md overflow-hidden flex-shrink-0">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-800">${item.name}</p>
+                            <p class="text-xs text-gray-500">Qty: ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-pink-600">Rs. ${totalPrice.toFixed(2)}</p>
+                        ${item.oldPrice ? `<p class="text-xs text-gray-400 line-through">Rs. ${(item.oldPrice * item.quantity).toFixed(2)}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        });
+
+        checkoutItemsContainer.innerHTML = html;
+
+        let total = subtotal + DELIVERY_FEE + SERVICE_FEE + CONTAINER_CHARGES - DISCOUNT;
+
+        let totalHtml = `
+            <div class="flex justify-between text-sm"><span class="text-gray-600">Subtotal</span> <span class="text-gray-800">Rs. ${subtotal.toFixed(2)}</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-600">Delivery</span> <span class="text-pink-600">Rs. ${DELIVERY_FEE.toFixed(2)} (Free)</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-600">Service Fee</span> <span class="text-gray-800">Rs. ${SERVICE_FEE.toFixed(2)}</span></div>
+            <div class="flex justify-between text-sm"><span class="text-gray-600">Container Charges</span> <span class="text-gray-800">Rs. ${CONTAINER_CHARGES.toFixed(2)}</span></div>
+            ${DISCOUNT > 0 ? `
+                <div class="flex justify-between text-sm"><span class="text-gray-600">Discount</span> <span class="text-pink-600">- Rs. ${DISCOUNT.toFixed(2)}</span></div>
+            ` : ''}
+            <div class="border-t border-gray-300 pt-3 mt-2 flex justify-between font-bold text-base">
+                <span class="text-gray-900">Total</span>
+                <span class="text-pink-600">Rs. ${total.toFixed(2)}</span>
+            </div>
+        `;
+        checkoutTotalContainer.innerHTML = totalHtml;
+
+        // --- Handle form submission: place the order in-app (no WhatsApp) ---
+        checkoutForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const phone = document.getElementById('checkoutPhone').value.trim();
+            const address = document.getElementById('checkoutAddress').value.trim();
+
+            if (!phone || !address) {
+                alert('Please fill in both phone and address.');
+                return;
+            }
+
+            if (!window.FPOrders) {
+                console.error('checkout.html: src/orders.js is not linked on this page.');
+                alert('Sorry, something went wrong placing your order. Please try again.');
+                return;
+            }
+
+            // Build the order record and save it to localStorage ('fp_orders')
+            const order = {
+                orderId: window.FPOrders.generateOrderId(),
+                date: new Date().toISOString(),
+                items: cart,
+                subtotal: subtotal,
+                deliveryFee: DELIVERY_FEE,
+                serviceFee: SERVICE_FEE,
+                containerCharges: CONTAINER_CHARGES,
+                total: total,
+                phone: phone,
+                address: address,
+                status: 'Placed',
+            };
+            window.FPOrders.saveOrder(order);
+
+            // Clear the cart now that the order has been placed
+            localStorage.removeItem('fp_cart');
+            if (window.FPCart) window.FPCart.clearCart();
+
+            // Show the in-app "Order Placed!" popup instead of opening WhatsApp
+            window.FPOrders.showOrderConfirmation(order);
+        });
+    });
+</script>
+
+ 
+  
+
+
+
+
+<script src="/src/favourites.js"></script>
+
+<script src="src/productsDb.js"></script>
+<script src="src/productDetail.js"></script>
+<script src="src/app.js"></script>
+<script src="src/search-core.js"></script>
+<script src="src/form.js"></script>
+<script src="src/cart.js"></script>
+<script src="src/orders.js"></script>
+
+</body>
+</html>

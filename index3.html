@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Food Panda</title>
+    <link rel="icon" type="image/x-icon" href="src/images/favicon-32x32.png"/>
+</head>
+<body class="">
+    
+    <header class="bg-white shadow-md sticky top-0 z-50  shrink-0">
+        <div class="upperHead hidden lg:flex  justify-between py-2 pt-6 px-4 md:px-8 lg:px-16   h-14  items-center">
+          
+        <div class="headSection h-auto flex items-center cursor-pointer"><a href="index.html"><img src="src/images/logo.png" class="w-20 md:w-28 lg:w-40 h-full object-cover  "></a> </div>
+        <div class="headSection mx-4 xl:mx-22 rounded-lg px-3 py-2 cursor-pointer hover:bg-gray-100 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95 "><i class="fa-solid fa-location-dot mx-2"></i><span class="text-sm">New Address Select Your Address</span></div>
+
+        <div class="3things flex items-center gap-2 text-sm ">
+
+          <div id="desktopLoginBtn" class="headSection cursor-pointer border px-3 py-1 text-center rounded-lg  hover:pointer hover:bg-gray-100 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95">Login</div>
+          <div id="desktopSignUpBtn" class="headSection cursor-pointer bg-pink-600 text-white px-3 py-1  text-center rounded-lg  hover:pointer hover:bg-pink-700 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95 border-2  border-pink-600 hover:border-pink-700">Sign Up for free delivery</div>
+          <div class="relative inline-block text-left">
+            <div  id="drop-down" class="headSection flex items-center gap-2  border-gray-300 rounded-lg px-4 py-1 cursor-pointer hover:bg-gray-100 select-none "><i class="fa-solid fa-globe"></i> <span>EN</span><i class="fa-solid fa-angle-down text-pink-500"></i></div>
+            <!-- drop down thing -->
+        <div id="drop-downBtn" class=" hidden absolute left-0 mt-2 w-32 bg-white rounded-md shadow-lg border border-gray-100 z-10">
+            <div class="flex flex-col p-1">
+                <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">English <i class="fa-regular fa-square-check text-pink-500"></i></button>
+                <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Urdu   </button>
+                
+            </div>
+        </div>
+        </div>
+
+        </div>
+
+      
+        <div id="headerCartBtnDesktop" class="js-cart-trigger headSection relative cursor-not-allowed bg-gray-50 px-4 py-1 hover:bg-gray-100 rounded-lg"><i class="fa-solid fa-bag-shopping fa-lg text-black"></i></i><span class="js-cart-badge hidden absolute -top-1 -right-1 bg-pink-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span></div>
+        
+
+        </div>
+
+
+
+                       <!-- header for mobile app -->
+<div class="mobileHead lg:hidden bg-white w-full  pt-4 pb-2 md:px-6 md:pl-12 px-2 pl-6 flex flex-col border-b border-gray-100">
+  
+  <div class="flex justify-between items-center w-full h-10">
+    
+    <div id="mobileProfileBtn" class="w-9 h-9 flex items-center justify-start cursor-pointer text-gray-700 hover:text-pink-600 transition-colors">
+      <i class="fa-regular fa-user text-xl"></i>
+    </div>
+
+    <div class="flex items-center justify-center cursor-pointer">
+      <a href="index.html"><img src="src/images/logo.png" class="w-40 lg:w-40 h-full object-cover  "/></a>
+    </div>
+
+    <div id="headerCartBtnMobile" class="js-cart-trigger relative w-9 h-9 bg-gray-50 hover:bg-gray-100 flex items-center justify-center rounded-full cursor-pointer transition-colors">
+      <i class="fa-solid fa-bag-shopping text-gray-600 text-sm"></i>
+      <span class="js-cart-badge hidden absolute -top-1 -right-1 bg-pink-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+    </div>
+
+  </div>
+
+  <div class="w-full flex justify-center items-center mt-2.5">
+    
+    <div class="flex items-center gap-1.5 py-1 px-3 rounded-full hover:bg-gray-50 active:scale-98 cursor-pointer text-gray-800 transition-all duration-150">
+      <i class="fa-solid fa-location-dot text-pink-500 text-sm"></i>
+      <span class="text-md  font-semibold tracking-tight">Select your address</span>
+      <i class="fa-solid fa-angle-down text-pink-500 text-xs"></i>
+    </div>
+
+  </div>
+
+</div>
+
+
+        
+                                                        <!-- navigation bar -->
+
+<div class="headLower py-1.5 px-8 md:px-10 lg:px-12 lg:pr-16 md:pr-7 pr-2 h-16 mt-2.5 flex justify-between items-center ">
+  
+  <div class="relative flex items-center flex-1 min-w-0 h-full">
+    
+    <button id="slideLeft" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 bg-white rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.15)] border border-gray-100 hover:bg-gray-50 focus:outline-none lg:hidden hidden items-center justify-center transition-all duration-200">
+      <i class="fa-solid fa-chevron-left text-gray-700 text-[10px]"></i>
+    </button>
+
+    <ul id="sliderTrack" class="flex items-center justify-left gap-3 md:gap-4 lg:gap-6 overflow-x-auto overflow-y-hidden lg:overflow-x-visible scroll-smooth snap-x snap-mandatory pl-0 pr-8 lg:px-0 h-full w-full" style="scrollbar-width: none; -ms-overflow-style: none;">
+      
+      <li class="tab-item h-full hover:bg-gray-50 cursor-pointer border-b-3 border-transparent  hover:border-pink-500 flex-shrink-0 lg:flex-shrink snap-start flex items-center ">
+        <a href="index.html" class="flex items-center space-x-2 px-1">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span class="text-sm font-medium whitespace-nowrap">Delivery</span>
+        </a>
+      </li>
+      
+      <li class="tab-item h-full hover:bg-gray-50 cursor-pointer border-b-3 border-transparent hover:border-pink-500 flex-shrink-0 lg:flex-shrink snap-start flex items-center">
+        <a href="index2.html" class="flex items-center space-x-2 px-1">
+          <i class="fa-solid fa-person-walking"></i>
+          <span class="text-sm font-medium whitespace-nowrap">Pick-Up</span>
+        </a>
+      </li>
+      
+      <li class="tab-item h-full hover:bg-gray-50 cursor-pointer border-b-3 border-black hover:border-pink-500 flex-shrink-0 lg:flex-shrink snap-start flex items-center">
+        <a href="index3.html" class="flex items-center space-x-2 px-1">
+          <i class="fa-solid fa-shop"></i>
+          <span class="text-sm font-medium whitespace-nowrap">Pandamart</span>
+        </a>
+      </li>
+      
+      <li class="tab-item h-full hover:bg-gray-50 cursor-pointer border-b-2 border-transparent hover:border-pink-500 flex-shrink-0 lg:flex-shrink snap-start flex items-center">
+        <a href="index4.html" class="flex items-center space-x-2 px-1">
+          <i class="fa-solid fa-store"></i>
+          <span class="text-sm font-medium whitespace-nowrap">Shops</span>
+        </a>
+      </li>
+      
+    </ul>
+
+    <button id="slideRight" class=" absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 bg-white rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.15)] border border-gray-100 hover:bg-gray-50 focus:outline-none lg:hidden flex items-center justify-center transition-all duration-200">
+      <i class="fa-solid fa-chevron-right text-gray-700 text-[10px]"></i>
+    </button>
+    
+  </div>
+
+  <div class="search  ml-4 flex items-center border rounded-full text-gray-600 focus-within:text-black focus-within:border px-3 py-2 w-full max-w-[180px] sm:max-w-[260px] md:max-w-[340px] lg:max-w-[385px]  flex-shrink-0">
+    <i class="fa-solid fa-magnifying-glass mr-2 text-sm"></i>
+    <input type="text" id="searchInput" placeholder="Search for Restaurants..." class="w-full outline-none text-sm"/>
+  </div>
+
+</div>
+
+<script>
+  
+</script>
+
+
+      
+
+    
+    </header>
+
+                                                <!-- form for DESKtopppp pop up -->
+<div id="loginModal2" class="Parent-Form  flex fixed top-0 left-0 w-full h-full bg-black/50 z-50 items-center hidden  justify-center p-4 ">
+
+<div class="wrapper m-2  bg-gray-800 flex rounded-2xl  w-[900px] h-[560px] justify-center ">
+
+
+
+
+
+    <div id="form1" class="bg-gray-800 w-[500px] h-[580px]   flex flex-col m-auto my-auto  relative  rounded-l-2xl p-6 py-20  align-center ">
+        
+       <div class="flex flex-col items-center justify-center gap-4">
+        <div class="bg-white w-48 h-48 flex justify-center align-center rounded-2xl"><img src="src/images/download.png" class="object-cover"/>
+
+        </div>
+
+
+        <div class="ratings text-xl font-bold text-white">
+        4.3 on 4.8M+ ratings
+       </div>
+
+       <div class="Download text-3xl font-bold text-white text-center px-3 py-3">
+        Download the App for 50% Off your first order
+       </div>
+
+       <div class="ratings text-xl font-bold text-white flex gap-1.5">
+        <button class="bg-white text-gray-700 font-bold  py-2 px-3 rounded-lg d hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center">App Store</button>
+         <button class="bg-white text-gray-700 font-bold  py-2 px-3 rounded-lg d hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center">Play Store</button>
+     
+    </div>
+
+       
+
+       </div>
+
+
+       
+      
+
+
+    </div>
+
+
+
+
+
+    <div id="form2" class="bg-white w-[500px] h-[580px]   flex flex-col m-auto my-auto p-9 relative rounded-r-2xl">
+        
+        <button id="closeFormDesktop" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-grey-100 transition-colors">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-gray-900 mt-2 ">Welcome!</h2>
+        <p class=" text-gray-600 mt-1">Sign up or log in to continue</p>
+        <div class="flex flex-col gap-3.5 w-full mt-4">
+                    <button class="bg-blue-500 text-white text-md py-2 px-3 rounded-lg font-semibold hover:bg-blue-400 cursor-pointer transition-colors shadow-sm ">Continue with Facebook</button>
+                    <button class="bg-white text-gray-700 text-md py-2 px-3 rounded-lg font-semibold hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center"><img src="src/images/google.png" class="h-4"/><span>Continue with Google</span> </button>
+                     <button class="bg-black text-white text-md py-2 px-3 rounded-lg font-semibold  cursor-pointer transition-colors shadow-sm ">Continue with Apple</button>
+
+        </div>
+
+        <div class="flex items-center my-6">
+      <div class="flex-1 border-t border-gray-200"></div>
+      <span class="px-3 text-xs text-gray-400 font-medium tracking-wide uppercase">or</span>
+      <div class="flex-1 border-t border-gray-200"></div>
+    </div>
+
+
+            <div class="flex flex-col gap-3.5 w-full mt-1">
+                    <button class="bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm ">Login</button>
+                    <button class="bg-white text-gray-700 text-md py-3 px-3  rounded-lg font-semibold hover:bg-pink-50 cursor-pointer transition-colors shadow-sm border border-gray-300 ">Sign Up</button>
+                    <p class="text-[13px]">By signing up, you agree to our Terms and Conditions and Privacy Policy.</p>
+                </div>
+             
+
+
+
+    </div>
+
+
+
+
+
+
+</div>
+
+
+  
+
+
+
+</div>
+
+
+
+                                          <!-- login sign up form -->
+<div id="authInputModal" class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+  
+  <div class="bg-white w-full max-w-[450px] rounded-2xl p-6 md:p-9 relative shadow-xl transform transition-all">
+    
+    <button id="closeAuthInputForm" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-gray-100 transition-colors cursor-pointer">
+      <i class="fa-solid fa-xmark text-sm"></i>
+    </button>
+
+    <h2 id="authFormTitle" class="text-2xl font-bold text-gray-900 mt-2">Login</h2>
+    <p id="authFormSubtitle" class="text-gray-600 mt-1 mb-6 text-sm">Please enter your details to proceed</p>
+
+    <div class="flex flex-col gap-4 w-full">
+      
+      <div id="nameFieldContainer" class="flex flex-col gap-1 hidden">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Full Name</label>
+        <input type="text" id="authNameInput" placeholder="John Doe" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Email Address</label>
+        <input type="email" id="authEmailInput" placeholder="example@mail.com" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Password</label>
+        <input type="password" id="authPasswordInput" placeholder="••••••••" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <p id="authTermsText" class="text-[12px] text-gray-500 leading-relaxed hidden mt-1">
+        By signing up, you agree to our Terms and Conditions and Privacy Policy.
+      </p>
+
+      <button id="authSubmitActionButton" class="w-full bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm mt-2">
+        Continue
+      </button>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+                                               <!-- form for MOBILE pop up -->
+
+    <div id="loginModal" class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 flex items-center hidden lg:hidden justify-center p-4 ">
+
+    <div id="form" class="bg-white w-full max-w-[420px] h-full max-h-[580px] rounded-2xl flex flex-col m-auto my-auto p-9 relative">
+        
+        <button id="closeFormMobile" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-grey-100 transition-colors">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-gray-900 mt-2 ">Welcome!</h2>
+        <p class=" text-gray-600 mt-1">Sign up or log in to continue</p>
+        <div class="flex flex-col gap-3.5 w-full mt-4">
+                    <button class="bg-blue-500 text-white text-md py-2 px-3 rounded-lg font-semibold hover:bg-blue-400 cursor-pointer transition-colors shadow-sm ">Continue with Facebook</button>
+                    <button class="bg-white text-gray-700 text-md py-2 px-3 rounded-lg font-semibold hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center"><img src="src/images/google.png" class="h-4"/><span>Continue with Google</span> </button>
+                     <button class="bg-black text-white text-md py-2 px-3 rounded-lg font-semibold  cursor-pointer transition-colors shadow-sm ">Continue with Apple</button>
+
+        </div>
+
+        <div class="flex items-center my-6">
+      <div class="flex-1 border-t border-gray-200"></div>
+      <span class="px-3 text-xs text-gray-400 font-medium tracking-wide uppercase">or</span>
+      <div class="flex-1 border-t border-gray-200"></div>
+    </div>
+
+
+            <div class="flex flex-col gap-3.5 w-full mt-1">
+                    <button class="bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm ">Login</button>
+                    <button class="bg-white text-gray-700 text-md py-3 px-3  rounded-lg font-semibold hover:bg-pink-50 cursor-pointer transition-colors shadow-sm border border-gray-300 ">Sign Up</button>
+                    <p class="text-[13px]">By signing up, you agree to our Terms and Conditions and Privacy Policy.</p>
+                </div>
+
+
+
+    </div>
+
+</div>
+
+
+
+
+                                                <!-- Main body -->
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-[260px_1fr] lg:grid-cols-[minmax(210px,250px)_1fr_minmax(220px,270px)]
+">
+  
+  
+
+                                                  <!-- left side section -->
+
+<aside class="hidden md:flex flex-col sticky md:top-[110px] lg:top-[110px] md:h-[calc(100vh-110px)] lg:h-[calc(100vh-110px)] border-r border-gray-200 bg-white overflow-hidden">   <div class="p-4 px-6 space-y-2 flex-shrink-0">
+      <div class=" bg-white  font-bold text-lg">Pandamart - Blue Area (ISB)</div>
+      <p class="text-xs">Rs. 299.00 minimum</p>
+      <p class="text-xs">Delivery time: 55 min.</p>
+      <button class="rounded-lg py-1.5 px-3 border text-sm font-semibold border-black shadow-xs transform transition-transform duration-300 ease-in-out hover:scale-105 ">Shop and fee information</button>
+
+
+
+      <div class=" bg-white  font-bold text-lg mt-4">Categories</div>
+
+    </div>
+
+
+<div class="flex-1 overflow-y-auto space-y-1 no-scrollbar pb-1">      <div class="flex items-center justify-between px-6  py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs "onclick="filterCategory('Cakes & Bakery')" data-category="Cakes & Bakery">
+        <span class="text-sm text-gray-700" >Offers</span>
+        <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+      </div>
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs" onclick="filterCategory('Healthy Food')" data-category="Healthy Food">
+    <span class="text-sm text-gray-700">Zayada Batchat</span>
+    <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs" onclick="filterCategory('Desserts')" data-category="Desserts">
+    <span class="text-sm text-gray-700">Cadbury Selections</span>
+    <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs" onclick="filterCategory('Healthy Food')" data-category="Healthy Food">
+    <span class="text-sm text-gray-700">New Arrivals</span>
+    <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs" onclick="filterCategory('Burgers')" data-category="Burgers">
+    <span class="text-sm text-gray-700">Rackett</span>
+    <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs" onclick="filterCategory('Pakistani Food')" data-category="Pakistani Food">
+    <span class="text-sm text-gray-700">Meat & Seafood</span>
+    <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs" onclick="filterCategory('Fresh Produce')" data-category="Fresh Produce">
+    <span class="text-sm text-gray-700">Fruits & Vegitables</span>
+    <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs" onclick="filterCategory('Sandwiches')" data-category="Sandwiches">
+    <span class="text-sm text-gray-700">Dairy Products</span>
+    <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs" onclick="filterCategory('Cakes & Bakery')" data-category="Cakes & Bakery">
+    <span class="text-sm text-gray-700">Bakery & Breakfast</span>
+    <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+      
+
+
+      <div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs">
+  <span class="text-sm text-gray-700">Tea & Coffee</span>
+  <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs">
+  <span class="text-sm text-gray-700">Snacks & Confectionery</span>
+  <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs">
+  <span class="text-sm text-gray-700">Chocolate & Desserts</span>
+  <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs">
+  <span class="text-sm text-gray-700">Ice Cream & Frozen</span>
+  <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+<div class="flex items-center justify-between px-6 py-2 cursor-pointer hover:bg-gray-100 transform transition-transform duration-200 ease-in-out hover:scale-100 hover:shadow-xs">
+  <span class="text-sm text-gray-700">Ready To Cook & Eat</span>
+  <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+</div>
+
+        
+
+
+
+     </div>
+      
+    
+  </aside>
+
+
+
+                                                <!-- Main secttion -->
+
+  <main class="bg-white p-6 space-y-8">
+
+     <div id="defaultMainContent">
+    <div data-search-item class="relative w-full max-w-5xl mx-auto px-4">
+  
+  <button class=" cursor-pointer prev-btn absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white border border-gray-300 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+    &#10094;
+  </button>
+  <button class="next-btn cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white border border-gray-300 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+    &#10095;
+  </button>
+
+  <div class="overflow-hidden w-full rounded-xl">
+    
+    <div class="carousel-track flex transition-transform duration-500 ease-in-out w-full">
+      
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/29850cd7-4ad2-11f1-ab57-7a35f2db8a4c.jpeg?height=331&dpi=1" alt="Promo 1" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/8cc30392-5d8c-11f1-8021-c66d163a2bab.jpeg?height=331" alt="Promo 2" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/c68c99fb-55d7-11f1-867a-8636f381653a.jpeg?height=331" alt="Promo 3" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/d45fd28e-fa87-11f0-b6cd-763987ec3125.jpeg?height=331&dpi=1" alt="Promo 4" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/d45fd28e-fa87-11f0-b6cd-763987ec3125.jpeg?height=331&dpi=1" alt="Promo 5" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/93dbc3aa-5d84-11f1-9cd0-5e7ce0840b91.jpeg?height=331&dpi=1" alt="Promo 6" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="flex justify-center space-x-2 mt-4">
+    <span class="dot w-2.5 h-2.5 bg-pink-600 rounded-full cursor-pointer transition-all duration-300" data-index="0"></span>
+    <span class="dot w-2.5 h-2.5 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-index="1"></span>
+    <span class="dot w-2.5 h-2.5 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-index="2"></span>
+  </div>
+</div>
+    
+
+
+                                      <!-- now the horizontal scroller  -->
+
+
+ <section data-search-item >
+  
+  <div class="outer-wrapper relative w-[90vw] sm-[50vw] md:w-[58vw] lg:w-[51vw] xl:w-[60vw] mb-4">
+    <button id="scrollLeft" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white shadow-md rounded-full p-2 hidden z-30 cursor-pointer">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <button id="scrollRight" class="absolute right-0 top-3/5 -translate-y-12 bg-white shadow-md rounded-full p-2 z-30 cursor-pointer">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div data-search-item id="cardScroller" class="flex overflow-x-auto space-x-4 scroll-smooth px-10 h-[195px] scroll-chain" style="-ms-overflow-style: none; scrollbar-width: none;">
+      
+  <!-- Zayada Batchat → Healthy Food -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer" onclick="filterCategory('Healthy Food')">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/e0a82c7d-fdf1-4d71-83d1-cb961d940662.jpg?width=88" alt="Zayada Batchat" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Zayada Batchat</h3>
+    </div>
+  </div>
+
+  <!-- Cadbury Selections → Desserts -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer" onclick="filterCategory('Desserts')">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/58148d50-d6ef-41f4-a432-836968e02ab9.png?width=88" alt="Cadbury Selection" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Cadbury Selection</h3>
+    </div>
+  </div>
+
+  <!-- New Arrivals → Healthy Food (same as Zayada) -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer" onclick="filterCategory('Healthy Food')">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/0419405b-d168-473e-8a09-4422a94d4951.png?width=88" alt="New Arrivals" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">New Arrivals</h3>
+    </div>
+  </div>
+
+  <!-- Rackett → Burgers -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer" onclick="filterCategory('Burgers')">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/f21fa322-1ec3-4dd8-bf44-81dd14885560.jpg?width=88" alt="Rackitt" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Rackitt</h3>
+    </div>
+  </div>
+
+  <!-- Meat & Seafood → Pakistani Food -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer" onclick="filterCategory('Pakistani Food')">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/30cffb8d-7385-43c1-94a5-fe191172b029.jpg?width=88" alt="Meat & Seafood" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Meat & Seafood</h3>
+    </div>
+  </div>
+
+  <!-- Banana (no sidebar match) – keep static -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/edf21d20-f5f9-4c34-a0b3-525d2de752da.jpg?width=88" alt="Banana" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Banana</h3>
+    </div>
+  </div>
+
+  <!-- Milk (no sidebar match) -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/3f6b7034-2bb0-4c3c-bfeb-8eb33d4dad20.jpg?width=88" alt="Milk" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Milk</h3>
+    </div>
+  </div>
+
+  <!-- Bread (no sidebar match) -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/310b5d8a-3e60-4f96-9546-03ac813c89c5.jpg?width=88" alt="Bread" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Bread</h3>
+    </div>
+  </div>
+
+  <!-- Grocery (no sidebar match) -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/c11b9645-c464-4625-a6d9-3326a5460a76.jpg?width=88" alt="Grocery" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Grocery</h3>
+    </div>
+  </div>
+
+  <!-- Drinks (no sidebar match) -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/203c429e-f797-49ba-b522-303bf6f40389.jpg?width=88" alt="Drinks" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Drinks</h3>
+    </div>
+  </div>
+
+  <!-- Grains (no sidebar match) -->
+  <div data-search-item class="px-1 py-2 hover:transition-all duration-200 ease-in-out w-[150px] min-w-[130px] h-[150px] min-h-[130px] cursor-pointer">
+    <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/83270d75-2dbd-41bb-a326-ee1501ab346f.jpg?width=88" alt="Grains" class="w-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+    </div> 
+    <div class="heading-wrapper flex items-center justify-center">
+      <h3 class="text-sm font-medium px-1 py-1 mt-5">Grains</h3>
+    </div>
+  </div>
+
+</div>
+  </div>
+</section>
+
+       
+
+
+
+
+
+
+    <section data-search-item>
+      <h2 class="text-2xl font-bold mb-4">SALE</h2>
+<div data-search-item class="flex gap-4 pb-4 snap-x">
+  <!-- Outer wrapper restricted to your layout viewport width -->
+  <div class="outer-wrapper relative w-[90vw] sm-[50vw] md:w-[58vw] lg:w-[51vw] xl:w-[60vw] mb-4 sale-section">
+
+    <!-- Scroll Navigation Buttons -->
+    <button class="cursor-pointer sale-prev-btn absolute left-0 top-[35%] -translate-y-1/2 z-10 bg-white border border-gray-200 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+      &#10094;
+    </button>
+    <button class="sale-next-btn cursor-pointer absolute right-0 top-[35%] -translate-y-1/2 z-10 bg-white border border-gray-200 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+      &#10095;
+    </button>
+
+    <!-- Card Scroller Viewport Container -->
+    <div class="sale-card-scroller overscroll-x-contain flex overflow-x-auto overflow-y-hidden space-x-4 scroll-smooth px-6 h-[300px]" style="-ms-overflow-style: none; scrollbar-width: none;">
+
+      <!-- CARD 1: Olper's Full Cream Milk 1000ml -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/4b949c11-b7b7-42e5-aa5f-c2530ae981d5.jpg?height=140" 
+               alt="Olper's Full Cream Milk" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+        data-id="olpers-full-cream-1000ml"
+        data-name="Olper's Full Cream Milk 1000ml"
+        data-price="344.00"
+        data-old-price="370.00"
+        data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/4b949c11-b7b7-42e5-aa5f-c2530ae981d5.jpg?height=140">
+  <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+</button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 344.00</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 370.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              Save Rs.26.00
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Olper's Full Cream Milk 1000ml</h3>
+        </div>
+      </div>
+
+      <!-- CARD 2: KNORR CHATPATTA NOODLES 300G -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/794e28aa-bf1b-4135-af5d-550e77ec537f.jpg?height=140&dpi=1" 
+               alt="KNORR CHATPATTA NOODLES" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          
+<button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+        data-id="KNORR CHATPATTA NOODLES 300G"
+        data-name="KNORR CHATPATTA NOODLES 300G"
+        data-price="261.25"
+        data-old-price="275.00"
+        data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/794e28aa-bf1b-4135-af5d-550e77ec537f.jpg?height=140&dpi=1">
+  <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+</button>
+
+
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 261.25</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 275.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              5% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">KNORR CHATPATTA NOODLES 300G</h3>
+        </div>
+      </div>
+
+           <!-- CARD 3: Olper's Cream 200ml -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/127e3672-0df4-4cad-86ce-489101fe1b52.jpg?height=140&dpi=1" 
+               alt="Olper's Cream" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="olpers-cream-200ml-3"
+                  data-name="Olper's Cream 200ml"
+                  data-price="212.00"
+                  data-old-price="230.00"
+                  data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/127e3672-0df4-4cad-86ce-489101fe1b52.jpg?height=140&dpi=1">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 212.00</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 230.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              Save Rs.18.00
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Olper's Cream 200ml</h3>
+        </div>
+      </div>
+
+      <!-- CARD 4: Wall's Feast Chocolate Bar 80ml -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/c9b7fc97-8ab5-4261-820a-ac4947a181e1.png?height=140&dpi=1" 
+               alt="Wall's Feast Chocolate" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="walls-feast-chocolate-4"
+                  data-name="Wall's Feast Chocolate Bar 80ml"
+                  data-price="79.20"
+                  data-old-price="99.00"
+                  data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/c9b7fc97-8ab5-4261-820a-ac4947a181e1.png?height=140&dpi=1">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 79.20</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 99.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              20% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Wall's Feast Chocolate Bar 80ml</h3>
+        </div>
+      </div>
+
+      <!-- CARD 5: Aquafina Water PET 1.5l -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/1c989592-7e10-4ef3-9529-24e667ced56f.5l?height=140&dpi=1" 
+               alt="Aquafina Water" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="aquafina-water-5"
+                  data-name="Aquafina Water PET 1.5l"
+                  data-price="81.00"
+                  data-old-price="90.00"
+                  data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/1c989592-7e10-4ef3-9529-24e667ced56f.5l?height=140&dpi=1">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 81.00</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 90.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              10% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Aquafina Water PET 1.5l</h3>
+        </div>
+      </div>
+
+      <!-- CARD 6: Coca Cola Bottle 350ml -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/ca222c12-247f-454a-b9ec-f4c82b3f7868.jpg?height=140&dpi=1" 
+               alt="Coca Cola" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="coca-cola-bottle-6"
+                  data-name="Coca Cola Bottle 350ml"
+                  data-price="60.00"
+                  data-old-price="70.00"
+                  data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/ca222c12-247f-454a-b9ec-f4c82b3f7868.jpg?height=140&dpi=1">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 60.00</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 70.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              14% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Coca Cola Bottle 350ml</h3>
+        </div>
+      </div>
+
+      <!-- CARD 7: 1.5 Liter Pepsi -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/ed9d05dc-99d3-4d69-aff3-c142f622e6d1.png?height=140&dpi=1" 
+               alt="Pepsi" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="pepsi-1-5l-7"
+                  data-name="1.5 Liter Pepsi"
+                  data-price="180.00"
+                  data-old-price="200.00"
+                  data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/ed9d05dc-99d3-4d69-aff3-c142f622e6d1.png?height=140&dpi=1">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 180.00</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 200.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              10% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">1.5 Liter Pepsi</h3>
+        </div>
+      </div>
+
+      <!-- CARD 8: Olper small pack -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/a19c2c06-c37f-41b8-a93d-5b6a049a01d9.jpg?height=140" 
+               alt="Olper small pack" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="olper-small-pack-8"
+                  data-name="Olper small pack"
+                  data-price="94.05"
+                  data-old-price="99.00"
+                  data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/a19c2c06-c37f-41b8-a93d-5b6a049a01d9.jpg?height=140">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 94.05</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 99.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              5% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Olper small pack</h3>
+        </div>
+      </div>
+
+      <!-- CARD 9: Cornetto Cone -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/d419d6ab-7ff8-4771-bd0a-bf4f67e0d217.png?height=140" 
+               alt="Cornetto Cone" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="cornetto-cone-9"
+                  data-name="Cornetto Cone"
+                  data-price="119.00"
+                  data-old-price="140.00"
+                  data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/d419d6ab-7ff8-4771-bd0a-bf4f67e0d217.png?height=140">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 119.00</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 140.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              15% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Cornetto Cone</h3>
+        </div>
+      </div>
+
+      <!-- CARD 10: Chat patta Nodels -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/d71bc45a-620a-4780-b299-0a05acb28450.jpeg?height=140&dpi=1" 
+               alt="Chat patta Nodels" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="chat-patta-nodels-10"
+                  data-name="Chat patta Nodels"
+                  data-price="94.00"
+                  data-old-price="99.00"
+                  data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/d71bc45a-620a-4780-b299-0a05acb28450.jpeg?height=140&dpi=1">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 94.00</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 99.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              5% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Chat patta Nodels</h3>
+        </div>
+      </div>
+
+      <!-- CARD 11: Paddlepop -->
+      <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+        <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-white flex items-center justify-center">
+          <img src="https://foodpanda.dhmedia.io/image/product-information-management/698660fbedd6be783e3dea07.jpg?height=140" 
+               alt="Paddlepop" 
+               class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+          <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                  data-id="paddlepop-11"
+                  data-name="Wall's Paddlepop Ice Cream"
+                  data-price="25.00"
+                  data-old-price="30.00"
+                  data-image="https://foodpanda.dhmedia.io/image/product-information-management/698660fbedd6be783e3dea07.jpg?height=140">
+            <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+          </button>
+        </div> 
+        <div class="mt-2 flex flex-col gap-1">
+          <div class="flex flex-wrap items-baseline gap-1">
+            <span class="text-sm font-bold text-pink-600">Rs. 25.00</span>
+            <span class="text-[10px] text-gray-400 line-through">Rs. 30.00</span>
+          </div>
+          <div>
+            <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+              15% off
+            </span>
+          </div>
+          <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Wall's Paddlepop Ice Cream</h3>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</div>
+    </section>
+
+
+
+                                                          <!-- Again new slider  -->
+<div  data-search-item class="relative w-full max-w-5xl mx-auto px-4">
+  
+  <!-- Arrows -->
+  <button class="arrow2-prev cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white border border-gray-300 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+    &#10094;
+  </button>
+  <button class="arrow2-next cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white border border-gray-300 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+    &#10095;
+  </button>
+
+  <!-- Track -->
+  <div class="overflow-hidden w-full rounded-xl">
+    <div class="carousel2-track flex transition-transform duration-500 ease-in-out w-full">
+      
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/079d2951-5808-11f1-902d-5ec8d2914f57.jpeg?height=175" alt="Promo 1" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/a51854dc-5d85-11f1-9cd0-5e7ce0840b91.jpeg?height=175" alt="Promo 2" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/96b643dc-0cbe-11f1-b5b2-42300969b0e8.png?height=175" alt="Promo 3" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/bf4a97d0-4f87-11f1-9295-16a55cccda1f.jpeg?height=175&dpi=1" alt="Promo 4" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/8782a032-4ab7-11f1-ab57-7a35f2db8a4c.jpeg?height=175&dpi=1" alt="Promo 5" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      <div class="w-1/2 flex-shrink-0 p-2">
+        <img src="https://images.deliveryhero.io/image/adtech-display/campaigns/fp_pk/9173ef6f-5384-11f1-b91e-56a2e0bd0606.jpeg?height=175" alt="Promo 6" class="w-full object-cover rounded-lg shadow-sm">
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="flex justify-center space-x-2 mt-4">
+    <span class="dot2 w-2.5 h-2.5 bg-pink-600 rounded-full cursor-pointer transition-all duration-300" data-index="0"></span>
+    <span class="dot2 w-2.5 h-2.5 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-index="1"></span>
+    <span class="dot2 w-2.5 h-2.5 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-index="2"></span>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<section data-search-item>
+      <h2 class="text-2xl font-bold mb-4">Wiiings For Your Day</h2>
+      <div data-search-item class="flex gap-4 pb-4 snap-x">
+        <div class="outer-wrapper relative w-[90vw] sm-[50vw] md:w-[58vw] lg:w-[51vw] xl:w-[60vw] mb-4 sale-section">
+
+          <button class="cursor-pointer sale-prev-btn absolute left-0 top-[35%] -translate-y-1/2 z-10 bg-white border border-gray-200 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+            &#10094;
+          </button>
+          <button class="sale-next-btn cursor-pointer absolute right-0 top-[35%] -translate-y-1/2 z-10 bg-white border border-gray-200 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+            &#10095;
+          </button>
+
+          <div class="sale-card-scroller overscroll-x-contain flex overflow-x-auto overflow-y-hidden space-x-4 scroll-smooth px-6 h-[300px]" style="-ms-overflow-style: none; scrollbar-width: none;">
+
+                  <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+              <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-[#f5f5f5] flex items-center justify-center">
+                <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/91faa196-2be3-4e68-a2f5-bae9fd4b245b.jpg?height=140" 
+                     alt="Olper's Full Cream Milk 1000ml" 
+                     class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+                <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                        data-id="olpers-full-cream-milk-12"
+                        data-name="Olper's Full Cream Milk 1000ml"
+                        data-price="344.00"
+                        data-old-price="370.00"
+                        data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/91faa196-2be3-4e68-a2f5-bae9fd4b245b.jpg?height=140">
+                  <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+                </button>
+              </div> 
+              <div class="mt-2 flex flex-col gap-1">
+                <div class="flex flex-wrap items-baseline gap-1">
+                  <span class="text-sm font-bold text-pink-600">Rs. 344.00</span>
+                  <span class="text-[10px] text-gray-400 line-through">Rs. 370.00</span>
+                </div>
+                <div>
+                  <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    Save Rs.26.00
+                  </span>
+                </div>
+                <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Olper's Full Cream Milk 1000ml</h3>
+              </div>
+            </div>
+
+            <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+              <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-[#f5f5f5] flex items-center justify-center">
+                <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/99d38747-0829-49bd-ab64-028d0af8c618.jpg?height=140" 
+                     alt="KNORR CHATPATTA NOODLES 300G" 
+                     class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+                <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                        data-id="knorr-noodles-13"
+                        data-name="KNORR CHATPATTA NOODLES 300G"
+                        data-price="261.25"
+                        data-old-price="275.00"
+                        data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/99d38747-0829-49bd-ab64-028d0af8c618.jpg?height=140">
+                  <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+                </button>
+              </div> 
+              <div class="mt-2 flex flex-col gap-1">
+                <div class="flex flex-wrap items-baseline gap-1">
+                  <span class="text-sm font-bold text-pink-600">Rs. 261.25</span>
+                  <span class="text-[10px] text-gray-400 line-through">Rs. 275.00</span>
+                </div>
+                <div>
+                  <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    5% off
+                  </span>
+                </div>
+                <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">KNORR CHATPATTA NOODLES 300G</h3>
+              </div>
+            </div>
+
+            <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+              <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-[#f5f5f5] flex items-center justify-center">
+                <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/31485d23-85b4-4f27-a53c-618a87b5527b.jpg?height=140" 
+                     alt="Olper's Cream 200ml" 
+                     class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+                <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                        data-id="olpers-cream-200ml-14"
+                        data-name="Olper's Cream 200ml"
+                        data-price="212.00"
+                        data-old-price="230.00"
+                        data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/31485d23-85b4-4f27-a53c-618a87b5527b.jpg?height=140">
+                  <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+                </button>
+              </div> 
+              <div class="mt-2 flex flex-col gap-1">
+                <div class="flex flex-wrap items-baseline gap-1">
+                  <span class="text-sm font-bold text-pink-600">Rs. 212.00</span>
+                  <span class="text-[10px] text-gray-400 line-through">Rs. 230.00</span>
+                </div>
+                <div>
+                  <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    Save Rs.18.00
+                  </span>
+                </div>
+                <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Olper's Cream 200ml</h3>
+              </div>
+            </div>
+
+            <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+              <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-[#f5f5f5] flex items-center justify-center">
+                <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/a1462d68-0351-4cfe-a980-b2f5e1a0cf2f.jpg?height=140" 
+                     alt="Wall's Feast Chocolate Bar 80ml" 
+                     class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+                <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                        data-id="walls-feast-chocolate-15"
+                        data-name="Wall's Feast Chocolate Bar 80ml"
+                        data-price="79.20"
+                        data-old-price="99.00"
+                        data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/a1462d68-0351-4cfe-a980-b2f5e1a0cf2f.jpg?height=140">
+                  <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+                </button>
+              </div> 
+              <div class="mt-2 flex flex-col gap-1">
+                <div class="flex flex-wrap items-baseline gap-1">
+                  <span class="text-sm font-bold text-pink-600">Rs. 79.20</span>
+                  <span class="text-[10px] text-gray-400 line-through">Rs. 99.00</span>
+                </div>
+                <div>
+                  <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    20% off
+                  </span>
+                </div>
+                <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Wall's Feast Chocolate Bar 80ml</h3>
+              </div>
+            </div>
+
+            <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+              <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-[#f5f5f5] flex items-center justify-center">
+                <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/84fc0fa3-ef24-4631-957f-fd0949632916.png?height=140" 
+                     alt="Pepsi PET 1.5l" 
+                     class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+                <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                        data-id="pepsi-pet-1-5l-16"
+                        data-name="Pepsi PET 1.5l"
+                        data-price="180.00"
+                        data-old-price="200.00"
+                        data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/84fc0fa3-ef24-4631-957f-fd0949632916.png?height=140">
+                  <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+                </button>
+              </div> 
+              <div class="mt-2 flex flex-col gap-1">
+                <div class="flex flex-wrap items-baseline gap-1">
+                  <span class="text-sm font-bold text-pink-600">Rs. 180.00</span>
+                  <span class="text-[10px] text-gray-400 line-through">Rs. 200.00</span>
+                </div>
+                <div>
+                  <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    10% off
+                  </span>
+                </div>
+                <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Pepsi PET 1.5l</h3>
+              </div>
+            </div>
+
+            <div data-search-item class="flex-shrink-0 w-[140px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+              <div class="image-wrapper relative rounded-sm overflow-hidden w-full aspect-square bg-[#f5f5f5] flex items-center justify-center">
+                <img src="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/974fa7f2-8420-4cc8-bd54-51db70968e2f.png?height=140" 
+                     alt="Olper's Full Cream Milk Ecolean 250ml" 
+                     class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105"/>
+                <button class="add-to-cart-btn absolute bottom-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                        data-id="olpers-ecolean-250ml-17"
+                        data-name="Olper's Full Cream Milk Ecolean 250ml"
+                        data-price="92.00"
+                        data-old-price="98.00"
+                        data-image="https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/pk/974fa7f2-8420-4cc8-bd54-51db70968e2f.png?height=140">
+                  <span class="text-gray-800 font-bold text-lg leading-none">+</span>
+                </button>
+              </div> 
+              <div class="mt-2 flex flex-col gap-1">
+                <div class="flex flex-wrap items-baseline gap-1">
+                  <span class="text-sm font-bold text-pink-600">Rs. 92.00</span>
+                  <span class="text-[10px] text-gray-400 line-through">Rs. 98.00</span>
+                </div>
+                <div>
+                  <span class="inline-block bg-pink-50 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    Save Rs.6.00
+                  </span>
+                </div>
+                <h3 class="text-xs font-semibold text-gray-500 leading-tight line-clamp-2">Olper's Full Cream Milk Ecolean 250ml</h3>
+              </div>
+            </div>
+
+            
+
+          </div>
+        </div>
+      </div>
+      
+    </section>
+    </div>
+
+
+<!-- //back button -->
+<!-- 2. HEADER AND BACK BUTTON FOR CATEGORY VIEW -->
+<div id="categoryHeader" class="hidden mb-6 animate-fade-in">
+  <button onclick="goBackToMain()" class="flex items-center gap-2 text-pink-600 font-bold hover:bg-pink-50 px-3 py-2 rounded-lg transition-all active:scale-95 cursor-pointer">
+      <i class="fa-solid fa-arrow-left "></i>
+      <span>Back to Pandamart</span>
+  </button>
+  <h2 id="selectedCategoryName" class="text-2xl font-bold mt-4 text-gray-900 border-b border-gray-100 pb-2"></h2>
+</div>
+
+<!-- 3. CONTAINER FOR FILTERED CATEGORY PRODUCTS -->
+<div id="categoryProductsContainer" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <!-- Filtered products will be injected here dynamically -->
+</div>
+
+
+
+
+ <!-- 2. CONTAINER FOR FILTERED CATEGORY PRODUCTS (WILL BE HIDDEN BY DEFAULT) -->
+    <div id="categoryProductsContainer" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Filtered products will be injected here dynamically -->
+    </div>
+
+
+
+    <div id="no-results" class="hidden w-full py-20 text-center">
+        <h2 class="text-4xl font-bold text-gray-800 mb-4">Result Not Found!</h2>
+        <p class="text-lg text-gray-500">We couldn't find any items matching your search. Try something else.</p>
+    </div>
+  </main>
+
+
+
+
+                                                  <!-- right section -->
+
+
+ <aside class="hidden lg:block sticky lg:top-[110px] lg:h-[calc(100vh-110px)] overflow-y-auto border-l border-gray-200 bg-gray-50 p-4">
+    
+    <!-- STATIC EMPTY CART (Visible by default) -->
+    <div id="staticCartContent">
+        <div class="firstblock flex flex-col justify-center items-center py-2">
+            <h2 class="text-center font-bold mb-4">Your Cart</h2>
+            <p class="text-sm">Start adding items to your cart</p>
+        </div>
+
+        <div class="Second-block flex justify-between items-center mt-8">
+            <p class="text-sm py-1 px-2">SubTotal</p>
+            <p class="text-sm py-1 px-2">Rs. 0</p>
+        </div>
+
+        <div class="Second-block flex justify-between items-center mt-8">
+            <div><p class="text-lg font-semibold px-4">Total <span class="text-xs">(incl. fees and tax)</span></p></div>
+            <p class="text-sm px-4 font-medium">Rs. 0</p>
+        </div>
+
+        <p class="text-sm px-4 font-medium underline">See Summary</p>
+
+        <div class="text-center mt-6">
+            <button class="bg-gray-200 text-gray-400 font-medium cursor-not-allowed px-4 py-2 w-full rounded-lg">Go to checkout</button>
+        </div>
+    </div>
+
+    <!-- DYNAMIC ACTIVE CART (Hidden by default, filled by JavaScript) -->
+    <div id="dynamicCartContent" class="hidden">
+        <!-- JavaScript will inject the active cart HTML here -->
+    </div>
+
+</aside>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// script for handling new arrivals etc
+ 
+
+
+
+
+      <script src="src/app.js"></script>
+      <script src="src/search-core.js"></script>
+      <script src="src/form.js"></script>
+<script src="src/cart.js"></script>
+      <script src="src/productsDb.js"></script>
+<script src="productDetail.js"></script>
+<script src="favourites.js"></script>
+<script src="src/orders.js"></script>
+
+
+
+<script>
+// =============================================================
+// 1. FILTER FUNCTION (with back button)
+// =============================================================
+window.filterCategory = function(category) {
+    // Hide main content
+    const defaultSection = document.getElementById('defaultMainContent');
+    if (defaultSection) defaultSection.style.display = 'none';
+
+    // Show category header (back button + title)
+    const header = document.getElementById('categoryHeader');
+    header.classList.remove('hidden');
+    document.getElementById('selectedCategoryName').textContent = category;
+
+    // Show products container
+    const container = document.getElementById('categoryProductsContainer');
+    container.classList.remove('hidden');
+    container.classList.add('grid');
+
+    // Filter productsDB (make sure productsDB exists)
+    const filteredProducts = productsDB.filter(item => item.category === category);
+
+    const noResults = document.getElementById('no-results');
+    if (filteredProducts.length === 0) {
+        noResults.classList.remove('hidden');
+        container.innerHTML = '';
+        return;
+    } else {
+        noResults.classList.add('hidden');
+    }
+
+    // Generate product cards
+    let html = '';
+    filteredProducts.forEach(item => {
+        const offerBadge = item.offer 
+            ? `<p class="text-sm text-red-600 px-1 rounded-full text-[10px] border inline-block bg-pink-100"><i class="fa-solid fa-award mr-1"></i>${item.offer}</p>` 
+            : '';
+
+        html += `
+            <div class="relative p-2 bg-white rounded-xl border border-gray-100 hover:shadow-md transition-all duration-200">
+                <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden h-44">
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-200 hover:scale-105"/>
+                </div> 
+                <div class="p-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-gray-900 line-clamp-1">${item.name}</h3>
+                        <p class="text-[10px] font-bold"><i class="fa-solid fa-star text-yellow-500"></i> ${item.rating || '4.5'}</p>
+                    </div>
+                    <p class="text-[11px] text-gray-500 line-clamp-2 mt-1">${item.description || 'Fresh and high quality'}</p>
+                    <p class="text-sm font-bold text-gray-900 mt-2">Rs. ${item.price}</p>
+                    
+                    <button class="add-to-cart-btn absolute bottom-3 right-3 bg-pink-600 text-white rounded-full w-8 h-8 flex items-center justify-center shadow-md hover:bg-pink-700 transition-colors cursor-pointer"
+                            data-id="${item.id}"
+                            data-name="${item.name}"
+                            data-price="${item.price}"
+                            data-old-price="${item.originalPrice || 0}"
+                            data-image="${item.image}">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                    </button>
+                    ${offerBadge}
+                </div>
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+// =============================================================
+// 2. BACK FUNCTION (go back to main page)
+// =============================================================
+window.goBackToMain = function() {
+    document.getElementById('categoryHeader').classList.add('hidden');
+    document.getElementById('categoryProductsContainer').classList.add('hidden');
+    document.getElementById('no-results').classList.add('hidden');
+    document.getElementById('defaultMainContent').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+// =============================================================
+// =============================================================
+// 3. CART LOGIC (event delegation + render) - FIXED MOBILE SUPPORT
+// =============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    const staticCartContent = document.getElementById('staticCartContent');
+    const dynamicCartContent = document.getElementById('dynamicCartContent');
+    const mobileWrapper = document.getElementById('mobileCheckoutWrapper');
+    const mobileBtn = document.getElementById('mobileCheckoutBtn');
+    const mobileCartCount = document.getElementById('mobileCartCount');
+
+    const DELIVERY_FEE = 0;
+    const SERVICE_FEE = 19.99;
+    const CONTAINER_CHARGES = 40;
+    const DISCOUNT = 0;
+
+    function renderCart() {
+        // Always pull the latest shared cart from src/cart.js (localStorage-backed)
+        const cart = window.FPCart ? window.FPCart.getCart() : [];
+
+        if (cart.length === 0) {
+            if (staticCartContent) staticCartContent.style.display = 'block';
+            if (dynamicCartContent) dynamicCartContent.style.display = 'none';
+            if (mobileWrapper) mobileWrapper.classList.add('hidden');
+            return;
+        }
+
+        if (staticCartContent) staticCartContent.style.display = 'none';
+        if (dynamicCartContent) dynamicCartContent.style.display = 'block';
+        if (mobileWrapper) mobileWrapper.classList.remove('hidden');
+        
+        // Update mobile cart count
+        if (mobileCartCount) {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            mobileCartCount.textContent = totalItems;
+        }
+
+        let html = `
+            <div class="flex flex-col justify-start items-start py-2 w-full">
+                <div class="w-full flex justify-start items-center gap-2 mb-4 border-b border-gray-200 pb-2">
+                    <i class="fa-solid fa-arrow-right-arrow-left text-gray-400"></i>
+                    <span class="text-xs text-gray-600">Standard (30 - 45 mins)</span>
+                </div>
+                <h2 class="font-bold mb-4 text-sm text-center w-full">Your order from Pandamart – Blue Area (ISB)</h2>
+                <div id="cartItemsContainer" class="w-full space-y-2 mb-4 max-h-[200px] overflow-y-auto pr-1">
+        `;
+
+        let subtotal = 0;
+        cart.forEach(item => {
+            const totalPrice = item.price * item.quantity;
+            const totalOldPrice = item.oldPrice ? item.oldPrice * item.quantity : 0;
+            subtotal += totalPrice;
+
+            html += `
+                <div class="flex gap-3 items-start border-b border-gray-200 pb-3 mb-2 w-full">
+                    <div class="relative w-14 h-14 flex-shrink-0 mt-1">
+                        <img src="${item.image}" class="w-full h-full object-contain rounded-md bg-gray-50" alt="${item.name}">
+                        <span class="absolute -top-1 -left-1 bg-pink-100 text-pink-600 text-[10px] px-1.5 py-0.5 rounded-full border border-pink-200">Offer</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-medium text-gray-800 line-clamp-2 leading-tight">${item.name}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-bold text-pink-600">Rs. ${totalPrice.toFixed(2)}</p>
+                                ${item.oldPrice ? `<p class="text-[10px] text-gray-400 line-through">Rs. ${totalOldPrice.toFixed(2)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center border border-gray-200 rounded-full w-28 mt-2 justify-between px-1 py-0.5 bg-white">
+                            <button class="w-6 h-6 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-full dec-qty" data-id="${item.id}">-</button>
+                            <span class="text-sm font-semibold text-gray-800 px-1">${item.quantity}</span>
+                            <button class="w-6 h-6 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-full inc-qty" data-id="${item.id}">+</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        let delivery = DELIVERY_FEE;
+        let serviceFee = SERVICE_FEE;
+        let containerCharges = CONTAINER_CHARGES;
+        let total = subtotal + delivery + serviceFee + containerCharges - DISCOUNT;
+
+        html += `</div>`;
+
+        html += `
+            <div class="w-full bg-gray-50 p-3 rounded-lg space-y-2 text-xs">
+                <div class="flex justify-between"><span class="text-gray-600">Subtotal</span> <span class="text-gray-800 font-medium">Rs. ${subtotal.toFixed(2)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-600">Standard delivery</span> <span class="text-pink-600 font-medium">Rs. ${delivery.toFixed(2)} <span class="text-gray-800">Free</span></span></div>
+                <div class="flex justify-between"><span class="text-gray-600">Service fee</span> <span class="text-gray-800 font-medium">Rs. ${serviceFee.toFixed(2)}</span></div>
+                <div class="flex justify-between"><span class="text-gray-600">Container charges</span> <span class="text-gray-800 font-medium">Rs. ${containerCharges.toFixed(2)}</span></div>
+                ${DISCOUNT > 0 ? `
+                    <div class="flex justify-between"><span class="text-gray-600">Discount</span> <span class="text-pink-600 font-medium">- Rs. ${DISCOUNT.toFixed(2)}</span></div>
+                ` : ''}
+            </div>
+            <div class="mt-4 space-y-2 w-full">
+                <p class="text-[10px] text-gray-500 flex items-center gap-1"><i class="fa-solid fa-wand-magic-sparkles text-pink-500"></i> You've got free delivery for your first order</p>
+                <div class="flex justify-between items-center border-t border-gray-200 pt-2">
+                    <div>
+                        <p class="text-sm font-bold text-gray-900">Total <span class="text-[10px] font-normal text-gray-500">(incl. fees and tax)</span></p>
+                        <p class="text-xs text-pink-600 cursor-pointer hover:underline">See summary</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-base font-bold text-pink-600">Rs. ${total.toFixed(2)}</p>
+                        ${DISCOUNT > 0 ? `<p class="text-[10px] text-gray-400 line-through">Rs. ${(total + DISCOUNT).toFixed(2)}</p>` : ''}
+                    </div>
+                </div>
+                <button id="goToCheckoutBtn" class="w-full bg-pink-600 text-white font-bold py-2.5 rounded-lg hover:bg-pink-700 transition">Go to checkout</button>
+            </div>
+        `;
+
+        dynamicCartContent.innerHTML = html;
+
+        // Attach quantity buttons -> go straight through the shared cart module
+        document.querySelectorAll('#dynamicCartContent .inc-qty').forEach(btn => {
+            btn.onclick = function() { window.FPCart.updateQuantity(this.getAttribute('data-id'), 1); };
+        });
+        document.querySelectorAll('#dynamicCartContent .dec-qty').forEach(btn => {
+            btn.onclick = function() { window.FPCart.updateQuantity(this.getAttribute('data-id'), -1); };
+        });
+
+        // Attach checkout button for desktop
+        const checkoutBtn = document.getElementById('goToCheckoutBtn');
+        if (checkoutBtn) {
+            checkoutBtn.onclick = function() {
+                window.location.href = 'checkout.html';
+            };
+        }
+
+        // Attach checkout button for mobile sticky
+        if (mobileBtn) {
+            mobileBtn.onclick = function() {
+                window.location.href = 'checkout.html';
+            };
+        }
+    }
+
+    // NOTE: add-to-cart-btn clicks are now handled globally by src/cart.js,
+    // which writes straight to localStorage ('fp_cart') and fires 'fp-cart-updated'.
+    // This page just listens for that event and redraws its own sidebar below.
+    window.addEventListener('fp-cart-updated', renderCart);
+
+    // Initial render
+    renderCart();
+});
+
+</script>
+
+<!-- MOBILE STICKY CHECKOUT BUTTON -->
+<div id="mobileCheckoutWrapper" class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 pb-6 lg:hidden hidden z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+    <button id="mobileCheckoutBtn" class="w-full bg-pink-600 text-white font-bold py-3 rounded-lg hover:bg-pink-700 transition active:scale-95 shadow-sm flex items-center justify-center gap-2">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="mobileCartCount" class="text-sm font-bold">0</span>
+        <span>Go to checkout</span>
+    </button>
+</div>
+</body>
+</html>

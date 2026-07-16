@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Food Panda</title>
+    <link rel="icon" type="image/x-icon" href="src/images/favicon-32x32.png"/>
+</head>
+<body class="">
+    
+  <header class="bg-white shadow-md sticky top-0 z-[9999] shrink-0 h-18">
+        <div class="upperHead hidden lg:flex  justify-between py-2 pt-6 px-4 md:px-8 lg:px-16   h-14  items-center">
+          
+        <div class="headSection h-auto flex items-center cursor-pointer"><a href="index.html"><img src="src/images/logo.png" class="w-20 md:w-28 lg:w-40 h-full object-cover  "></a> </div>
+        <div class="headSection mx-4 xl:mx-22 rounded-lg px-3 py-2 cursor-pointer hover:bg-gray-100 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95 "><i class="fa-solid fa-location-dot mx-2"></i><span class="text-sm">New Address Select Your Address</span></div>
+
+        <div class="3things flex items-center gap-2 text-sm ">
+
+
+
+
+          <div id="desktopLoginBtn" class="headSection cursor-pointer border px-3 py-1 text-center rounded-lg  hover:pointer hover:bg-gray-100 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95">Login</div>
+          <div id="desktopSignUpBtn" class="headSection cursor-pointer bg-pink-600 text-white px-3 py-1  text-center rounded-lg  hover:pointer hover:bg-pink-700 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95 border-2  border-pink-600 hover:border-pink-700">Sign Up for free delivery</div>
+          
+          
+          
+          
+          
+          <div class="relative inline-block text-left">
+            <div  id="drop-down" class="headSection flex items-center gap-2  border-gray-300 rounded-lg px-4 py-1 cursor-pointer hover:bg-gray-100 select-none "><i class="fa-solid fa-globe"></i> <span>EN</span><i class="fa-solid fa-angle-down text-pink-500"></i></div>
+            <!-- drop down thing -->
+        <div id="drop-downBtn" class=" hidden absolute left-0 mt-2 w-32 bg-white rounded-md shadow-lg border border-gray-100 z-10">
+            <div class="flex flex-col p-1">
+                <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">English <i class="fa-regular fa-square-check text-pink-500"></i></button>
+                <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Urdu   </button>
+                
+            </div>
+        </div>
+        </div>
+
+        </div>
+
+      
+        <div id="headerCartBtnDesktop" class="js-cart-trigger headSection relative cursor-not-allowed bg-gray-50 px-4 py-1 hover:bg-gray-100 rounded-lg"><i class="fa-solid fa-bag-shopping fa-lg text-black"></i><span class="js-cart-badge hidden absolute -top-1 -right-1 bg-pink-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span></div>
+        
+
+        </div>
+
+
+
+                       <!-- header for mobile app -->
+<div class="mobileHead lg:hidden bg-white w-full  pt-4 pb-2 md:px-6 md:pl-12 px-2 pl-6 flex flex-col border-b border-gray-100">
+  
+  <div class="flex justify-between items-center w-full h-12">
+    
+    <div id="mobileProfileBtn" class="w-9 h-9 flex items-center justify-start cursor-pointer text-gray-700 hover:text-pink-600 transition-colors">
+      <i class="fa-regular fa-user text-xl"></i>
+    </div>
+
+    <div class="flex items-center justify-center cursor-pointer">
+      <a href="index.html"><img src="src/images/logo.png" class="w-40 lg:w-40 h-full object-cover    "></a>
+    </div>
+
+    <div id="headerCartBtnMobile" class="js-cart-trigger relative w-9 h-9 bg-gray-50 hover:bg-gray-100 flex items-center justify-center rounded-full cursor-pointer transition-colors">
+      <i class="fa-solid fa-bag-shopping text-gray-600 text-sm"></i>
+      <span class="js-cart-badge hidden absolute -top-1 -right-1 bg-pink-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+    </div>
+
+  </div>
+
+  <div class="w-full flex justify-center items-center mt-2.5">
+    
+    <div class="flex items-center gap-1.5 py-1 px-3 rounded-full hover:bg-gray-50 active:scale-98 cursor-pointer text-gray-800 transition-all duration-150">
+      <i class="fa-solid fa-location-dot text-pink-500 text-sm"></i>
+      <span class="text-md  font-semibold tracking-tight">Select your address</span>
+      <i class="fa-solid fa-angle-down text-pink-500 text-xs"></i>
+    </div>
+
+  </div>
+
+</div>
+
+
+        
+                                                        <!-- navigation bar -->
+
+
+<script>
+  
+</script>
+
+
+      
+
+    
+    </header>
+
+                                                <!-- form for DESKtopppp pop up -->
+<div id="loginModal2" class="Parent-Form  flex fixed top-0 left-0 w-full h-full bg-black/50 z-50 items-center hidden  justify-center p-4 ">
+
+<div class="wrapper m-2  bg-gray-800 flex rounded-2xl  w-[900px] h-[560px] justify-center ">
+
+
+
+
+
+    <div id="form1" class="bg-gray-800 w-[500px] h-[580px]   flex flex-col m-auto my-auto  relative  rounded-l-2xl p-6 py-20  align-center ">
+        
+       <div class="flex flex-col items-center justify-center gap-4">
+        <div class="bg-white w-48 h-48 flex justify-center align-center rounded-2xl"><img src="src/images/download.png" class="object-cover"/>
+
+        </div>
+
+
+        <div class="ratings text-xl font-bold text-white">
+        4.3 on 4.8M+ ratings
+       </div>
+
+       <div class="Download text-3xl font-bold text-white text-center px-3 py-3">
+        Download the App for 50% Off your first order
+       </div>
+
+       <div class="ratings text-xl font-bold text-white flex gap-1.5">
+        <button class="bg-white text-gray-700 font-bold  py-2 px-3 rounded-lg d hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center">App Store</button>
+         <button class="bg-white text-gray-700 font-bold  py-2 px-3 rounded-lg d hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center">Play Store</button>
+     
+    </div>
+
+       
+
+       </div>
+
+
+       
+      
+
+
+    </div>
+
+
+
+
+
+    <div id="form2" class="bg-white w-[500px] h-[580px]   flex flex-col m-auto my-auto p-9 relative rounded-r-2xl">
+        
+        <button id="closeFormDesktop" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-grey-100 transition-colors">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-gray-900 mt-2 ">Welcome!</h2>
+        <p class=" text-gray-600 mt-1">Sign up or log in to continue</p>
+        <div class="flex flex-col gap-3.5 w-full mt-4">
+                    <button class="bg-blue-500 text-white text-md py-2 px-3 rounded-lg font-semibold hover:bg-blue-400 cursor-pointer transition-colors shadow-sm ">Continue with Facebook</button>
+                    <button class="bg-white text-gray-700 text-md py-2 px-3 rounded-lg font-semibold hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center"><img src="src/images/google.png" class="h-4"/><span>Continue with Google</span> </button>
+                     <button class="bg-black text-white text-md py-2 px-3 rounded-lg font-semibold  cursor-pointer transition-colors shadow-sm ">Continue with Apple</button>
+
+        </div>
+
+        <div class="flex items-center my-6">
+      <div class="flex-1 border-t border-gray-200"></div>
+      <span class="px-3 text-xs text-gray-400 font-medium tracking-wide uppercase">or</span>
+      <div class="flex-1 border-t border-gray-200"></div>
+    </div>
+
+
+            <div class="flex flex-col gap-3.5 w-full mt-1">
+                    <button class="bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm ">Login</button>
+                    <button class="bg-white text-gray-700 text-md py-3 px-3  rounded-lg font-semibold hover:bg-pink-50 cursor-pointer transition-colors shadow-sm border border-gray-300 ">Sign Up</button>
+                    <p class="text-[13px]">By signing up, you agree to our Terms and Conditions and Privacy Policy.</p>
+                </div>
+             
+
+
+    </div>
+
+
+
+
+
+
+</div>
+
+
+  
+
+
+
+</div>
+
+
+
+
+
+                                          <!-- login sign up form -->
+<div id="authInputModal" class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+  
+  <div class="bg-white w-full max-w-[450px] rounded-2xl p-6 md:p-9 relative shadow-xl transform transition-all">
+    
+    <button id="closeAuthInputForm" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-gray-100 transition-colors cursor-pointer">
+      <i class="fa-solid fa-xmark text-sm"></i>
+    </button>
+
+    <h2 id="authFormTitle" class="text-2xl font-bold text-gray-900 mt-2">Login</h2>
+    <p id="authFormSubtitle" class="text-gray-600 mt-1 mb-6 text-sm">Please enter your details to proceed</p>
+
+    <div class="flex flex-col gap-4 w-full">
+      
+      <div id="nameFieldContainer" class="flex flex-col gap-1 hidden">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Full Name</label>
+        <input type="text" id="authNameInput" placeholder="John Doe" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Email Address</label>
+        <input type="email" id="authEmailInput" placeholder="example@mail.com" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Password</label>
+        <input type="password" id="authPasswordInput" placeholder="••••••••" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+      </div>
+
+      <p id="authTermsText" class="text-[12px] text-gray-500 leading-relaxed hidden mt-1">
+        By signing up, you agree to our Terms and Conditions and Privacy Policy.
+      </p>
+
+      <button id="authSubmitActionButton" class="w-full bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm mt-2">
+        Continue
+      </button>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+                                               <!-- form for MOBILE pop up -->
+
+    <div id="loginModal" class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 flex items-center hidden lg:hidden justify-center p-4 ">
+
+    <div id="form" class="bg-white w-full max-w-[420px] h-full max-h-[580px] rounded-2xl flex flex-col m-auto my-auto p-9 relative">
+        
+        <button id="closeFormMobile" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-grey-100 transition-colors">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-gray-900 mt-2 ">Welcome!</h2>
+        <p class=" text-gray-600 mt-1">Sign up or log in to continue</p>
+        <div class="flex flex-col gap-3.5 w-full mt-4">
+                    <button class="bg-blue-500 text-white text-md py-2 px-3 rounded-lg font-semibold hover:bg-blue-400 cursor-pointer transition-colors shadow-sm ">Continue with Facebook</button>
+                    <button class="bg-white text-gray-700 text-md py-2 px-3 rounded-lg font-semibold hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center"><img src="src/images/google.png" class="h-4"/><span>Continue with Google</span> </button>
+                     <button class="bg-black text-white text-md py-2 px-3 rounded-lg font-semibold  cursor-pointer transition-colors shadow-sm ">Continue with Apple</button>
+
+        </div>
+
+        <div class="flex items-center my-6">
+      <div class="flex-1 border-t border-gray-200"></div>
+      <span class="px-3 text-xs text-gray-400 font-medium tracking-wide uppercase">or</span>
+      <div class="flex-1 border-t border-gray-200"></div>
+    </div>
+
+
+            <div class="flex flex-col gap-3.5 w-full mt-1">
+                    <button class="bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm ">Login</button>
+                    <button class="bg-white text-gray-700 text-md py-3 px-3  rounded-lg font-semibold hover:bg-pink-50 cursor-pointer transition-colors shadow-sm border border-gray-300 ">Sign Up</button>
+                    <p class="text-[13px]">By signing up, you agree to our Terms and Conditions and Privacy Policy.</p>
+                </div>
+
+
+
+    </div>
+
+</div>
+
+
+
+
+                                                <!-- Main body -->
+
+<body class="bg-gray-50 font-sans text-gray-800">
+
+<div class="bg-white p-4 shadow-sm flex items-center gap-4 sticky top-0 z-40">        <a href="javascript:history.back()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 cursor-pointer">
+            <i class="fa-solid fa-arrow-left text-gray-600"></i>
+        </a>
+        <span class="font-bold text-lg" id="nav-restaurant-name">Loading...</span>
+    </div>
+
+    <div class="max-w-6xl mx-auto bg-white min-auto md:mt-6 md:rounded-xl md:shadow-sm md:border md:border-gray-200 p-4 md:p-8">
+        
+        <div class="text-sm text-gray-500 mb-6 flex gap-2">
+            <a href="index.html" class="hover:underline">Homepage</a> &gt; 
+            <span class="text-gray-800">Details</span>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 md:items-start justify-between border-b border-gray-100 pb-8">
+            
+            <div class="flex flex-col md:flex-row gap-6 items-start">
+                
+                <div class="w-32 h-32 md:w-36 md:h-36 shrink-0">
+                    <img id="detail-img" src="" class="w-full h-full object-cover rounded-xl shadow-sm hidden" alt="Product Image">
+                </div>
+
+                <div class="flex flex-col">
+                    <div class="text-sm text-gray-500 mb-1" id="detail-category">
+                        Loading Category...
+                    </div>
+                    
+                    <h1 id="detail-title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">Loading...</h1>
+                    
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-gray-700 mb-3">
+                        <i class="fa-solid fa-bicycle text-pink-600"></i>
+                        <span id="detail-delivery" class="text-pink-600 font-medium">Free delivery</span>
+                        <span class="text-gray-400">•</span>
+                        <i class="fa-solid fa-bag-shopping text-gray-400"></i>
+                        <span>Min. order <span id="detail-min-order">-</span></span>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm font-medium">
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-star text-pink-600 text-xs"></i>
+                            <span id="detail-rating" class="text-gray-800">-</span>
+                            <span id="detail-reviews" class="text-gray-400 font-normal">(-)</span>
+                        </div>
+                        <a href="#" class="text-gray-800 hover:underline">See reviews</a>
+                        <a href="#" class="text-gray-800 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-circle-info text-gray-400"></i> More info
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <button id="addToFavButton" class="mt-4 md:mt-0 flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium text-gray-800 shadow-sm shrink-0 active:scale-95">
+                <i class="fa-regular fa-heart"></i>
+                Add to favourites
+            </button>
+
+        </div>
+
+        <div class="mt-8 flex justify-between items-start">
+            <div class="max-w-2xl">
+                <h2 class="font-bold text-xl mb-3 text-gray-800">Description</h2>
+                <p id="detail-desc" class="text-gray-600 leading-relaxed">
+                    Loading description...
+                </p>
+            </div>
+            
+            <div class="text-right ml-4 shrink-0">
+                <span id="detail-price" class="font-bold text-2xl block text-gray-900"></span>
+                <span id="detail-old-price" class="text-sm text-gray-400 line-through"></span>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- ========================================== -->
+<!--  ADD NEW "Available deals" SECTION          -->
+<!--  Place this right after the product header  -->
+<!-- ========================================== -->
+<div class="mt-8 border-b border-gray-100 pb-8">
+    <h2 class="text-2xl font-bold mb-4 text-gray-900">Available deals</h2>
+    <div class="flex flex-col sm:flex-row gap-4 w-[100wh] md:w-[100vh]">
+        
+        <!-- Card 1: App-only deals (Dark) -->
+        <div onclick="openAppStore()" class="flex-1 bg-[#2d2d2d] text-white rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all relative overflow-hidden group">
+            <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-percent bg-pink-500 text-white rounded-full p-1 text-[10px]"></i>
+                <span class="font-bold text-sm">App-only deals</span>
+            </div>
+            <p class="text-xs text-gray-300">Download the app to unlock more discounts</p>
+            <!-- Decorative huge percent sign in corner -->
+            <div class="absolute -bottom-4 -right-4 text-6xl text-white/10 group-hover:text-white/20 transition-colors">
+                <i class="fa-solid fa-percent"></i>
+            </div>
+        </div>
+
+        <!-- Card 2: 10% off (Pink) -->
+        <div onclick="openDiscountModal()" class="flex-1 bg-[#fce4ec] text-gray-800 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all relative overflow-hidden group">
+            <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-percent bg-pink-500 text-white rounded-full p-1 text-[10px]"></i>
+                <span class="font-bold text-sm text-pink-600">10% off</span>
+            </div>
+            <p class="text-xs text-gray-700">Valid for all items. Auto applied.</p>
+            <div class="absolute -bottom-4 -right-4 text-6xl text-pink-200 group-hover:text-pink-300 transition-colors">
+                <i class="fa-solid fa-percent"></i>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    </div> 
+
+
+<!-- ========================================== -->
+<!--  RELATIVE SUGGESTIONS GRID & CART SIDEBAR   -->
+<!-- ========================================== -->
+<div class="max-w-6xl mx-auto mt-8 px-4 md:px-0">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- LEFT COLUMN (8/12): Related Suggestions -->
+        <div class="lg:col-span-8">
+            <h2 id="relatedSectionTitle" class="text-xl font-bold mb-4 text-gray-900">Most ordered right now.</h2>
+            <div id="relatedItemsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Related items are injected here automatically -->
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN (4/12): Cart Sidebar (Reusing index3.html logic) -->
+        <div class="lg:col-span-4">
+            <!-- The exact same cart sidebar as index3.html -->
+            <div id="cartSidebar" class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 lg:sticky lg:top-24 h-fit">
+                <!-- Script will inject cart content here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Checkout Button for Mobile (Reusing index3.html logic) -->
+<div id="mobileCheckoutWrapper" class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 pb-6 lg:hidden hidden z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+    <button id="mobileCheckoutBtn" class="w-full bg-pink-600 text-white font-bold py-3 rounded-lg hover:bg-pink-700 transition active:scale-95 shadow-sm">
+        Go to checkout
+    </button>
+</div>
+
+
+
+
+
+
+    
+  
+  <!-- ========================================== -->
+<!--  DISCOUNT EXPLANATION MODAL                  -->
+<!--  Opens when the pink 10% card is clicked    -->
+<!-- ========================================== -->
+<div id="discountModal" class="fixed top-0 left-0 w-full h-full bg-black/50 z-[9999] flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-white max-w-md w-full rounded-2xl p-6 relative shadow-xl transform scale-95 transition-transform duration-300" id="discountModalContent">
+        <button onclick="closeDiscountModal()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-gray-100 transition-colors cursor-pointer">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        
+        <div class="flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-percent bg-pink-500 text-white rounded-full p-1 text-[10px]"></i>
+            <span class="text-lg font-bold text-pink-600">10% Off Applied!</span>
+        </div>
+        
+        <p class="text-gray-600 text-sm mb-4">
+            Great news! A 10% discount will be automatically applied to your total order value upon checkout. 
+            No coupon code needed. This offer is valid on all items in your cart.
+        </p>
+        
+        <button onclick="closeDiscountModal()" class="w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-colors shadow-sm">
+            Got it!
+        </button>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ========================================== -->
+<!--  LOGIC: RENDER RELATED ITEMS & CART         -->
+<!-- ========================================== -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // --- 1. Identify the current product ---
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+    if (!productId) return;
+
+    const product = productsDB.find(item => item.id === productId);
+    if (!product) return;
+
+    // --- 2. Render Related Items ---
+    function renderRelatedItems() {
+        const container = document.getElementById('relatedItemsContainer');
+        const title = document.getElementById('relatedSectionTitle');
+
+        // Filter products from the SAME restaurant
+        let related = productsDB.filter(item => {
+            return product.restaurant && item.restaurant === product.restaurant && item.id !== product.id;
+        });
+
+        // If no related found (fallback to same category if restaurant matched nothing)
+        if (related.length === 0) {
+            related = productsDB.filter(item => {
+                return item.category === product.category && item.id !== product.id;
+            });
+        }
+
+        // If STILL nothing found, hide the section
+        if (related.length === 0) {
+            container.parentElement.style.display = 'none';
+            return;
+        }
+
+        title.textContent = `Most ordered from ${product.restaurant || product.category}`;
+
+        let html = '';
+        related.forEach(item => {
+            const priceDisplay = item.originalPrice 
+                ? `<span class="text-xs text-gray-400 line-through">Rs. ${item.originalPrice}</span>` 
+                : '';
+
+            html += `
+                <a href="product-detail.html?id=${item.id}" class="group block bg-white border border-gray-200 rounded-lg p-3 shadow-sm hover:shadow-md transition-all duration-200 flex justify-between items-center gap-3">
+                    <div class="flex-1 pr-2">
+                        <h4 class="text-sm font-bold text-gray-900 line-clamp-1">${item.name}</h4>
+                        <div class="text-xs font-medium mt-1">
+                            <span class="text-pink-600">Rs. ${item.price}</span>
+                            ${priceDisplay}
+                        </div>
+                        <p class="text-xs text-gray-500 line-clamp-2 mt-1">${item.description}</p>
+                    </div>
+                    <div class="relative w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-lg overflow-hidden bg-gray-50">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105">
+                        <button class="add-to-cart-btn absolute bottom-1 right-1 bg-white rounded-full w-6 h-6 flex items-center justify-center shadow-md border border-gray-100 hover:bg-gray-50"
+                                data-id="${item.id}"
+                                data-name="${item.name}"
+                                data-price="${item.price}"
+                                data-old-price="${item.originalPrice || 0}"
+                                data-image="${item.image}">
+                            <i class="fa-solid fa-plus text-xs text-pink-600"></i>
+                        </button>
+                    </div>
+                </a>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    renderRelatedItems();
+
+    // --- 3. REUSE THE EXACT CART LOGIC FROM index3.html ---
+    // This is a direct copy of the logic used in index3.html, it targets '#cartSidebar'
+    const cartSidebar = document.getElementById('cartSidebar');
+    if (!cartSidebar) return;
+
+    const DELIVERY_FEE = 0;
+    const SERVICE_FEE = 19.99;
+    const CONTAINER_CHARGES = 40;
+    const DISCOUNT = 0;
+
+    function renderCart() {
+        // Always pull the latest shared cart from src/cart.js (localStorage-backed)
+        const cart = window.FPCart ? window.FPCart.getCart() : [];
+        let html = '';
+        if (cart.length === 0) {
+            html = `
+                <div class="flex flex-col justify-center items-center py-6 text-center">
+                    <i class="fa-solid fa-cart-shopping text-6xl text-gray-200 mb-4"></i>
+                    <h3 class="font-bold text-gray-800 mb-2">Hungry?</h3>
+                    <p class="text-sm text-gray-500">You haven't added anything to your cart!</p>
+                </div>
+            `;
+            cartSidebar.innerHTML = html;
+            const mobileWrapper = document.getElementById('mobileCheckoutWrapper');
+            if (mobileWrapper) mobileWrapper.classList.add('hidden');
+            return;
+        }
+
+        // Show mobile button
+        const mobileWrapper = document.getElementById('mobileCheckoutWrapper');
+        if (mobileWrapper) mobileWrapper.classList.remove('hidden');
+        const mobileBtn = document.getElementById('mobileCheckoutBtn');
+        if (mobileBtn) {
+            mobileBtn.onclick = function() {
+                window.location.href = 'checkout.html';
+            };
+        }
+
+        html = `
+            <div class="flex flex-col h-full">
+                <h2 class="font-bold mb-3 text-gray-800">Your order</h2>
+                <div id="cartItemsList" class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+        `;
+        let subtotal = 0;
+        cart.forEach(item => {
+            const totalPrice = item.price * item.quantity;
+            const totalOldPrice = item.oldPrice ? item.oldPrice * item.quantity : 0;
+            subtotal += totalPrice;
+            html += `
+                <div class="flex gap-3 items-start border-b border-gray-200 pb-3">
+                    <div class="w-12 h-12 flex-shrink-0 bg-gray-50 rounded-md overflow-hidden">
+                        <img src="${item.image}" class="w-full h-full object-cover" alt="${item.name}">
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-800 line-clamp-2">${item.name}</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <div class="flex items-center border border-gray-200 rounded-full px-1 py-0.5">
+                                <button class="dec-qty w-5 h-5 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-full" data-id="${item.id}">-</button>
+                                <span class="text-sm font-semibold px-2">${item.quantity}</span>
+                                <button class="inc-qty w-5 h-5 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-full" data-id="${item.id}">+</button>
+                            </div>
+                            <p class="text-sm font-bold text-pink-600">Rs. ${totalPrice.toFixed(2)}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        let total = subtotal + DELIVERY_FEE + SERVICE_FEE + CONTAINER_CHARGES - DISCOUNT;
+
+        html += `</div>`;
+        html += `
+            <div class="mt-4 border-t border-gray-200 pt-4 space-y-2">
+                <div class="flex justify-between text-sm"><span class="text-gray-600">Subtotal</span> <span class="text-gray-800">Rs. ${subtotal.toFixed(2)}</span></div>
+                <div class="flex justify-between text-sm"><span class="text-gray-600">Delivery</span> <span class="text-pink-600">Rs. ${DELIVERY_FEE.toFixed(2)} (Free)</span></div>
+                <div class="flex justify-between text-sm"><span class="text-gray-600">Service fee</span> <span class="text-gray-800">Rs. ${SERVICE_FEE.toFixed(2)}</span></div>
+                <div class="flex justify-between text-sm"><span class="text-gray-600">Container charges</span> <span class="text-gray-800">Rs. ${CONTAINER_CHARGES.toFixed(2)}</span></div>
+                <div class="border-t border-gray-300 pt-3 mt-2 flex justify-between font-bold">
+                    <span class="text-gray-900">Total <span class="text-xs font-normal text-gray-500">(incl. fees and tax)</span></span>
+                    <span class="text-pink-600">Rs. ${total.toFixed(2)}</span>
+                </div>
+                <p class="text-xs text-pink-600 cursor-pointer hover:underline">See summary</p>
+                <button id="cartCheckoutBtn" class="w-full bg-pink-600 text-white font-bold py-2 rounded-lg hover:bg-pink-700 transition mt-2">Go to checkout</button>
+            </div>
+        `;
+        cartSidebar.innerHTML = html;
+
+        // Attach quantity buttons -> go straight through the shared cart module
+        document.querySelectorAll('.inc-qty').forEach(btn => {
+            btn.onclick = function() { window.FPCart.updateQuantity(this.dataset.id, 1); };
+        });
+        document.querySelectorAll('.dec-qty').forEach(btn => {
+            btn.onclick = function() { window.FPCart.updateQuantity(this.dataset.id, -1); };
+        });
+
+        // Attach checkout button
+        const checkoutBtn = document.getElementById('cartCheckoutBtn');
+        if (checkoutBtn) {
+            checkoutBtn.onclick = function() {
+                window.location.href = 'checkout.html';
+            };
+        }
+    }
+
+    // NOTE: add-to-cart-btn clicks (both the main product button and the
+    // related-items "+" buttons) are handled globally by src/cart.js, which
+    // writes to localStorage ('fp_cart') and fires 'fp-cart-updated'.
+    // This page just listens for that event and redraws its own sidebar.
+    window.addEventListener('fp-cart-updated', renderCart);
+
+    // Initial cart render
+    renderCart();
+});
+</script>
+
+
+
+
+<!-- ========================================== -->
+<!--  DEALS JAVASCRIPT LOGIC                      -->
+<!--  Opens App Store and Discount Modal         -->
+<!-- ========================================== -->
+<script>
+    // Function to open Google Play Store (reuses the same link from your form.js)
+    function openAppStore() {
+        window.open('https://play.google.com/store/apps/details?id=com.global.foodpanda.android', '_blank');
+    }
+
+    // Function to open the discount explanation modal
+    function openDiscountModal() {
+        const modal = document.getElementById('discountModal');
+        const content = document.getElementById('discountModalContent');
+        modal.classList.remove('hidden');
+        // Add a small delay to trigger transition after hidden is removed
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            content.classList.remove('scale-95');
+            modal.classList.add('opacity-100');
+            content.classList.add('scale-100');
+        }, 10);
+    }
+
+    // Function to close the discount explanation modal
+    function closeDiscountModal() {
+        const modal = document.getElementById('discountModal');
+        const content = document.getElementById('discountModalContent');
+        modal.classList.remove('opacity-100');
+        content.classList.remove('scale-100');
+        modal.classList.add('opacity-0');
+        content.classList.add('scale-95');
+        // Wait for transition to finish before adding hidden
+        setTimeout(() => {
+            modal.classList.add('hidden');
+        }, 300);
+    }
+
+    // Close modal if user clicks outside the white card
+    document.getElementById('discountModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeDiscountModal();
+        }
+    });
+</script>
+
+</body>
+
+
+                                                
+
+  
+
+                                          <!-- languages section -->
+<div class="  py-6 my-2  lg:mx-12 shadow-sm">
+    <div class="navigation  ">
+      <ul class="grid grid-cols-5 lg:grid-cols-10 justify-items-center justify-center gap-1.5 ">
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">Laos</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">Cambodia</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Myanmar</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">Thailand</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Hong Kong</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Taiwan</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">Malaysia</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">   Philippines</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Singapore</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Bangladesh</span><div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></div></li>
+      
+      </ul>
+    </div>
+
+</div>
+
+<div class=" px-4 md:px-14 py-6 my-2 shadow-sm grid grid-cols-3 lg:grid-cols-4 ">
+  
+
+      <script>
+      // Enable smooth scrolling for programmatic scrolls
+      document.documentElement.style.scrollBehavior = 'smooth';
+
+      // Propagate wheel events from right-side container to page when it cannot scroll further
+      (function(){
+        const right = document.getElementById('rightSide');
+        const doc = document.scrollingElement || document.documentElement;
+        if (!right || !doc) return;
+
+        right.addEventListener('wheel', function(e){
+          // need to handle passive: false to call preventDefault
+          const delta = e.deltaY;
+          const canScrollVertically = right.scrollHeight > right.clientHeight + 1;
+          const atBottom = right.scrollTop + right.clientHeight >= right.scrollHeight * 0.85; // propagate when ~85% reached
+          const atTop = right.scrollTop <= right.scrollHeight * 0.15; // allow some leeway at top when propagating up
+
+          if (delta > 0) { // scrolling down
+            if (canScrollVertically && !atBottom) {
+              // let the element scroll
+              return;
+            }
+            // propagate to page
+            e.preventDefault();
+            doc.scrollBy({ top: delta, left: 0, behavior: 'auto' });
+          } else if (delta < 0) { // scrolling up
+            if (canScrollVertically && !atTop) {
+              return;
+            }
+            e.preventDefault();
+            doc.scrollBy({ top: delta, left: 0, behavior: 'auto' });
+          }
+        }, { passive: false });
+      })();
+      </script>
+
+      </body>
+  <!-- Trademark -->
+<div class="col-span-full lg:col-span-1 text-center lg:text-left px-2 py-1 mt-6 lg:mt-0 order-4 lg:order-first">
+  &copy;&nbsp;foodpanda
+</div>
+
+  <!-- Column 1 -->
+  <div class="px-2 py-1">
+  <ul class="justify-items-start justify-center space-y-3">
+    
+    <li class="relative pb cursor-pointer group underline underline-offset-5">
+      <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+        Press
+      </span>
+    </li>
+    
+    <li class="relative pb cursor-pointer group underline underline-offset-5">
+      <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+        pandapay Terms and Conditions
+      </span>
+    </li>
+    
+    <li class="relative pb cursor-pointer group underline underline-offset-5">
+      <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+        Security
+      </span>
+    </li>
+    
+    <li class="relative pb cursor-pointer group underline underline-offset-5">
+      <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+        Careers
+      </span>
+    </li>
+    
+    <li class="relative pb cursor-pointer group underline underline-offset-5">
+      <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+        Cashback Terms and Conditions
+      </span>
+    </li>
+    
+    <li class="relative pb cursor-pointer group underline underline-offset-5">
+      <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+        Partner with Us
+      </span>
+    </li>
+    
+    <li class="relative pb cursor-pointer group underline underline-offset-5">
+      <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+        pandapro - Monthly Subscription Programme
+      </span>
+    </li>
+    
+    <li class="relative pb cursor-pointer group underline underline-offset-5">
+      <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+        Areas delivered in Karachi
+      </span>
+    </li>
+    
+  </ul>
+</div>
+
+  <!-- Column 2 --> 
+  <div class="px-2 py-1">
+  <div class="px-2 py-1">
+    <ul class="justify-items-start justify-center space-y-3">
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Help Center
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Terms and Conditions
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Download foodpanda Apps
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Suggest a Restaurant
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          All cuisines
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          All cities
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          foodpanda Home Chef
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Areas delivered in Lahore
+        </span>
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+  <!-- Column 3 -->
+<div class="px-2 py-1">
+  <div class="px-2 py-1">
+    <ul class="justify-items-start justify-center space-y-3">
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Refunds with pandapay
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Privacy policy
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Human rights policy
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Corporate Customer
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          foodpanda Magazine
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          pandamart Grocery Delivery
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Become an Affiliate
+        </span>
+      </li>
+      
+      <li class="relative pb cursor-pointer group underline underline-offset-5">
+        <span class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+          Areas in Islamabad
+        </span>
+      </li>
+      
+    </ul>
+  </div>
+</div>
+</div>
+
+
+                                            <!-- last end logos -->
+<div class=" px-4 md:px-14 pt-2  flex justify-between align-center w-[100%]">
+  <div class="div grid grid-cols-2 object-cover">
+    <div class="img w-[14vh] h-[2vh] md:w-[16vh] md:h-[4vh] lg:w-[20vh] lg:h-[6vh] mt-2 hover:bg-gray-100 flex items-center object-cover border-r "><img src="src/images/logo.png"/> </div>
+    
+    <div class="img w-[14vh] h-[2vh] md:w-[16vh] md:h-[5vh] lg:w-[20vh] lg:h-[6vh] mt-2 hover:bg-gray-100 flex items-center object-cover justify-center"><img src="src/images/delivery-hero.jpg" class="lg:h-[10vh]"/></div>
+    
+
+  </div>
+  <div class="div grid grid-cols-2 object-cover flex justify-end gap-1.5">
+    <div class="img  mt-2 hover:bg-gray-100 flex items-center object-cover"><i class="fa-brands fa-instagram text-[2vh] lg:text-[4vh]"></i></div>
+    <div class="img  mt-2 hover:bg-gray-100 flex items-center object-cover"><i class="fa-brands fa-facebook text-[2vh] lg:text-[4vh]"></i></div>
+
+  </div>
+
+
+
+
+</div>
+
+
+
+
+
+  
+</div>
+
+
+<script src="/src/favourites.js"></script>
+
+<script src="src/productsDb.js"></script>
+<script src="src/productDetail.js"></script>
+<script src="src/app.js"></script>
+<script src="src/search-core.js"></script>
+<script src="src/form.js"></script>
+<script src="src/cart.js"></script>
+<script src="src/orders.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <title>Food Panda</title>
+  <link rel="icon" type="image/x-icon" href="src/images/favicon-32x32.png" />
+
+</head>
+
+<body>
+
+  <header class="bg-white shadow-md sticky top-0 z-50  shrink-0">
+    <div class="upperHead hidden lg:flex  justify-between py-2 pt-6 px-4 md:px-8 lg:px-16   h-14  items-center">
+
+      <div class="headSection h-auto flex items-center cursor-pointer"><a href="index.html"><img
+            src="src/images/logo.png" class="w-20 md:w-28 lg:w-40 h-full object-cover  "></a> </div>
+      <div
+        class="headSection mx-4 xl:mx-22 rounded-lg px-3 py-2 cursor-pointer hover:bg-gray-100 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95 ">
+        <i class="fa-solid fa-location-dot mx-2"></i><span class="text-sm">New Address Select Your Address</span>
+      </div>
+
+      <div class="3things flex items-center gap-2 text-sm ">
+
+        <div id="desktopLoginBtn"
+          class="headSection cursor-pointer border px-3 py-1 text-center rounded-lg  hover:pointer hover:bg-gray-100 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95">
+          Login</div>
+        <div id="desktopSignUpBtn"
+          class="headSection cursor-pointer bg-pink-600 text-white px-3 py-1  text-center rounded-lg  hover:pointer hover:bg-pink-700 transition-all duration-200 ease-in-out hover:scale-105 active:scale-95 border-2  border-pink-600 hover:border-pink-700">
+          Sign Up for free delivery</div>
+        <div class="relative inline-block text-left">
+          <div id="drop-down"
+            class="headSection flex items-center gap-2  border-gray-300 rounded-lg px-4 py-1 cursor-pointer hover:bg-gray-100 select-none ">
+            <i class="fa-solid fa-globe"></i> <span>EN</span><i class="fa-solid fa-angle-down text-pink-500"></i>
+          </div>
+          <!-- drop down thing -->
+          <div id="drop-downBtn"
+            class=" hidden absolute left-0 mt-2 w-32 bg-white rounded-md shadow-lg border border-gray-100 z-10">
+            <div class="flex flex-col p-1">
+              <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">English <i
+                  class="fa-regular fa-square-check text-pink-500"></i></button>
+              <button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">Urdu </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div id="headerCartBtnDesktop" class="js-cart-trigger headSection relative cursor-not-allowed bg-gray-50 px-4 py-1 hover:bg-gray-100 rounded-lg"><i
+          class="fa-solid fa-bag-shopping fa-lg text-black"></i>
+          <span class="js-cart-badge hidden absolute -top-1 -right-1 bg-pink-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+      </div>
+    </div>
+    <!-- header for mobile app -->
+    <div
+      class="mobileHead lg:hidden bg-white w-full  pt-4 pb-2 md:px-6 md:pl-12 px-2 pl-6 flex flex-col border-b border-gray-100">
+
+      <div class="flex justify-between items-center w-full h-10">
+
+        <div id="mobileProfileBtn"
+          class="w-9 h-9 flex items-center justify-start cursor-pointer text-gray-700 hover:text-pink-600 transition-colors">
+          <i class="fa-regular fa-user text-xl"></i>
+        </div>
+        <div class="flex items-center justify-center cursor-pointer">
+          <a href="index.html"><img src="src/images/logo.png" class="w-40 lg:w-40 h-full object-cover  ">
+        </div>
+        <div id="headerCartBtnMobile"
+          class="js-cart-trigger relative w-9 h-9 bg-gray-50 hover:bg-gray-100 flex items-center justify-center rounded-full cursor-pointer transition-colors">
+          <i class="fa-solid fa-bag-shopping text-gray-600 text-sm"></i>
+          <span class="js-cart-badge hidden absolute -top-1 -right-1 bg-pink-600 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+        </div>
+      </div>
+      <div class="w-full flex justify-center items-center mt-2.5">
+        <div
+          class="flex items-center gap-1.5 py-1 px-3 rounded-full hover:bg-gray-50 active:scale-98 cursor-pointer text-gray-800 transition-all duration-150">
+          <i class="fa-solid fa-location-dot text-pink-500 text-sm"></i>
+          <span class="text-md  font-semibold tracking-tight">Select your address</span>
+          <i class="fa-solid fa-angle-down text-pink-500 text-xs"></i>
+        </div>
+      </div>
+    </div>
+    <!-- navigation bar -->
+    <div
+      class="headLower py-1.5 px-8 md:px-10 lg:px-12 lg:pr-16 md:pr-7 pr-2 h-16 mt-2.5 flex justify-between items-center ">
+
+      <div class="relative flex items-center flex-1 min-w-0 h-full">
+
+        <button id="slideLeft"
+          class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 bg-white rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.15)] border border-gray-100 hover:bg-gray-50 focus:outline-none lg:hidden hidden items-center justify-center transition-all duration-200">
+          <i class="fa-solid fa-chevron-left text-gray-700 text-[10px]"></i>
+        </button>
+
+        <ul id="sliderTrack"
+          class="flex items-center justify-left gap-3 md:gap-4 lg:gap-6 overflow-x-auto lg:overflow-x-visible scroll-smooth snap-x snap-mandatory pl-0 pr-8 lg:px-0 h-full w-full"
+          style="scrollbar-width: none; -ms-overflow-style: none;">
+
+          <li
+            class="tab-item h-full hover:bg-gray-50 cursor-pointer border-b-3 border-transparent  hover:border-pink-500 flex-shrink-0 lg:flex-shrink snap-start flex items-center ">
+            <a href="index.html" class="flex items-center space-x-2 px-1">
+              <i class="fa-solid fa-truck-fast"></i>
+              <span class="text-sm font-medium whitespace-nowrap">Delivery</span>
+            </a>
+          </li>
+
+          <li
+            class="tab-item h-full hover:bg-gray-50 cursor-pointer border-b-2 border-transparent hover:border-pink-500 flex-shrink-0 lg:flex-shrink snap-start flex items-center">
+            <a href="index2.html" class="flex items-center space-x-2 px-1">
+              <i class="fa-solid fa-person-walking"></i>
+              <span class="text-sm font-medium whitespace-nowrap">Pick-Up</span>
+            </a>
+          </li>
+
+          <li
+            class="tab-item h-full hover:bg-gray-50 cursor-pointer border-b-2 border-transparent hover:border-pink-500 flex-shrink-0 lg:flex-shrink snap-start flex items-center">
+            <a href="index3.html" class="flex items-center space-x-2 px-1">
+              <i class="fa-solid fa-shop"></i>
+              <span class="text-sm font-medium whitespace-nowrap">Pandamart</span>
+            </a>
+          </li>
+
+          <li
+            class="tab-item h-full hover:bg-gray-50 cursor-pointer border-b-2  border-black hover:border-pink-500 flex-shrink-0 lg:flex-shrink snap-start flex items-center">
+            <a href="index4.html" class="flex items-center space-x-2 px-1">
+              <i class="fa-solid fa-store"></i>
+              <span class="text-sm font-medium whitespace-nowrap">Shops</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <button id="slideRight"
+          class=" absolute right-0 top-1/2 -translate-y-1/2 z-10 w-7 h-7 bg-white rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.15)] border border-gray-100 hover:bg-gray-50 focus:outline-none lg:hidden flex items-center justify-center transition-all duration-200">
+          <i class="fa-solid fa-chevron-right text-gray-700 text-[10px]"></i>
+        </button>
+
+      </div>
+
+      <div
+        class="search  ml-4 flex items-center border rounded-full text-gray-600 focus-within:text-black focus-within:border px-3 py-2 w-full max-w-[180px] sm:max-w-[260px] md:max-w-[340px] lg:max-w-[385px]  flex-shrink-0">
+        <i class="fa-solid fa-magnifying-glass mr-2 text-sm"></i>
+        <input type="text" id="searchInput" placeholder="Search for Restaurants..."
+          class="w-full outline-none text-sm" />
+      </div>
+
+    </div>
+  </header>
+
+                                                <!-- form for DESKtopppp pop up -->
+<div id="loginModal2" class="Parent-Form  flex fixed top-0 left-0 w-full h-full bg-black/50 z-50 items-center hidden  justify-center p-4 ">
+
+<div class="wrapper m-2  bg-gray-800 flex rounded-2xl  w-[900px] h-[560px] justify-center ">
+
+
+
+
+
+    <div id="form1" class="bg-gray-800 w-[500px] h-[580px]   flex flex-col m-auto my-auto  relative  rounded-l-2xl p-6 py-20  align-center ">
+        
+       <div class="flex flex-col items-center justify-center gap-4">
+        <div class="bg-white w-48 h-48 flex justify-center align-center rounded-2xl"><img src="src/images/download.png" class="object-cover"/>
+
+        </div>
+
+
+        <div class="ratings text-xl font-bold text-white">
+        4.3 on 4.8M+ ratings
+       </div>
+
+       <div class="Download text-3xl font-bold text-white text-center px-3 py-3">
+        Download the App for 50% Off your first order
+       </div>
+
+       <div class="ratings text-xl font-bold text-white flex gap-1.5">
+        <button class="bg-white text-gray-700 font-bold  py-2 px-3 rounded-lg d hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center">App Store</button>
+         <button class="bg-white text-gray-700 font-bold  py-2 px-3 rounded-lg d hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center">Play Store</button>
+     
+    </div>
+
+       
+
+       </div>
+
+
+       
+      
+
+
+    </div>
+
+
+
+
+
+    <div id="form2" class="bg-white w-[500px] h-[580px]   flex flex-col m-auto my-auto p-9 relative rounded-r-2xl">
+        
+        <button id="closeFormDesktop" type="button" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-grey-100 transition-colors">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <h2 class="text-2xl font-bold text-gray-900 mt-2 ">Welcome!</h2>
+        <p class=" text-gray-600 mt-1">Sign up or log in to continue</p>
+        <div class="flex flex-col gap-3.5 w-full mt-4">
+                    <button class="bg-blue-500 text-white text-md py-2 px-3 rounded-lg font-semibold hover:bg-blue-400 cursor-pointer transition-colors shadow-sm ">Continue with Facebook</button>
+                    <button class="bg-white text-gray-700 text-md py-2 px-3 rounded-lg font-semibold hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center"><img src="src/images/google.png" class="h-4"/><span>Continue with Google</span> </button>
+                     <button class="bg-black text-white text-md py-2 px-3 rounded-lg font-semibold  cursor-pointer transition-colors shadow-sm ">Continue with Apple</button>
+
+        </div>
+
+        <div class="flex items-center my-6">
+      <div class="flex-1 border-t border-gray-200"></div>
+      <span class="px-3 text-xs text-gray-400 font-medium tracking-wide uppercase">or</span>
+      <div class="flex-1 border-t border-gray-200"></div>
+    </div>
+
+
+            <div class="flex flex-col gap-3.5 w-full mt-1">
+                    <button class="bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm ">Login</button>
+                    <button class="bg-white text-gray-700 text-md py-3 px-3  rounded-lg font-semibold hover:bg-pink-50 cursor-pointer transition-colors shadow-sm border border-gray-300 ">Sign Up</button>
+                    <p class="text-[13px]">By signing up, you agree to our Terms and Conditions and Privacy Policy.</p>
+                </div>
+             
+
+
+
+    </div>
+
+
+
+
+
+
+</div>
+
+
+  
+
+
+
+</div>
+
+
+
+  <!-- login sign up form -->
+  <div id="authInputModal"
+    class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+
+    <div class="bg-white w-full max-w-[450px] rounded-2xl p-6 md:p-9 relative shadow-xl transform transition-all">
+
+      <button id="closeAuthInputForm" type="button"
+        class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-gray-100 transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <h2 id="authFormTitle" class="text-2xl font-bold text-gray-900 mt-2">Login</h2>
+      <p id="authFormSubtitle" class="text-gray-600 mt-1 mb-6 text-sm">Please enter your details to proceed</p>
+
+      <div class="flex flex-col gap-4 w-full">
+
+        <div id="nameFieldContainer" class="flex flex-col gap-1 hidden">
+          <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Full Name</label>
+          <input type="text" id="authNameInput" placeholder="John Doe"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Email Address</label>
+          <input type="email" id="authEmailInput" placeholder="example@mail.com"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-bold text-gray-700 uppercase tracking-wider">Password</label>
+          <input type="password" id="authPasswordInput" placeholder="••••••••"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-pink-500 transition-colors" />
+        </div>
+
+        <p id="authTermsText" class="text-[12px] text-gray-500 leading-relaxed hidden mt-1">
+          By signing up, you agree to our Terms and Conditions and Privacy Policy.
+        </p>
+
+        <button id="authSubmitActionButton"
+          class="w-full bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm mt-2">
+          Continue
+        </button>
+
+      </div>
+    </div>
+  </div>
+  <!-- form for MOBILE pop up -->
+  <div id="loginModal"
+    class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 flex items-center hidden lg:hidden justify-center p-4 ">
+
+    <div id="form"
+      class="bg-white w-full max-w-[420px] h-full max-h-[580px] rounded-2xl flex flex-col m-auto my-auto p-9 relative">
+
+      <button id="closeFormMobile" type="button"
+        class="absolute right-4 top-4 w-8 h-8 rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black border border-grey-100 transition-colors">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <h2 class="text-2xl font-bold text-gray-900 mt-2 ">Welcome!</h2>
+      <p class=" text-gray-600 mt-1">Sign up or log in to continue</p>
+      <div class="flex flex-col gap-3.5 w-full mt-4">
+        <button
+          class="bg-blue-500 text-white text-md py-2 px-3 rounded-lg font-semibold hover:bg-blue-400 cursor-pointer transition-colors shadow-sm ">Continue
+          with Facebook</button>
+        <button
+          class="bg-white text-gray-700 text-md py-2 px-3 rounded-lg font-semibold hover:bg-gray-100 cursor-pointer transition-colors shadow-sm border border-gray-300 flex items-center justify-center"><img
+            src="src/images/google.png" class="h-4" /><span>Continue with Google</span> </button>
+        <button
+          class="bg-black text-white text-md py-2 px-3 rounded-lg font-semibold  cursor-pointer transition-colors shadow-sm ">Continue
+          with Apple</button>
+
+      </div>
+
+      <div class="flex items-center my-6">
+        <div class="flex-1 border-t border-gray-200"></div>
+        <span class="px-3 text-xs text-gray-400 font-medium tracking-wide uppercase">or</span>
+        <div class="flex-1 border-t border-gray-200"></div>
+      </div>
+
+
+      <div class="flex flex-col gap-3.5 w-full mt-1">
+        <button 
+          class="bg-pink-600 text-white text-md py-3 px-3 rounded-lg font-semibold hover:bg-pink-700 cursor-pointer transition-colors shadow-sm ">Login</button>
+        <button
+          class="bg-white text-gray-700 text-md py-3 px-3  rounded-lg font-semibold hover:bg-pink-50 cursor-pointer transition-colors shadow-sm border border-gray-300 ">Sign
+          Up</button>
+        <p class="text-[13px]">By signing up, you agree to our Terms and Conditions and Privacy Policy.</p>
+      </div>
+
+
+
+    </div>
+
+  </div>
+  <!-- Main body -->
+  <div class="Main-container flex flex-col lg:flex-row shadow px-4 md:px-2 lg:px-2 max-w-[1440px] mx-auto w-full">
+    <!-- Left Side -->
+    <div
+      class=" hidden lg:block lg:w-64 border-r   m-6 p-4 border border-gray-200 rounded-lg lg:sticky lg:top-[110px] lg:max-h-[calc(100vh-110px)] lg:overflow-y-auto self-start">
+      <h1 class="text-xl font-bold">Filters</h1>
+      <h2 class="font-medium text-sm mt-8">Sort By</h2>
+
+      <!-- Radio button section  -->
+      <!-- Relevance -->
+      <div class="labels space-y-3 mt-3 ">
+
+        <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+          <!-- Hidden native radio input -->
+          <input type="radio" name="sort" value="relevance" checked class="peer hidden" />
+
+          <!-- Custom circle -->
+          <span class="w-5 h-5 mt-[1px] flex items-center justify-center rounded-full border-2 border-gray-400 
+             transition duration-200 flex-shrink-0
+             group-hover:border-4 group-hover:border-black
+             peer-checked:border-[6px] peer-checked:border-black peer-checked:group-hover:border-[6px]">
+          </span>
+
+          <!-- Label text -->
+          <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+            Relevance
+          </span>
+        </label>
+
+        <!-- Fastest Delivery -->
+        <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+          <input type="radio" name="sort" value="fastest" class="peer hidden" />
+          <span class="w-5 h-5 mt-[1px] flex items-center justify-center rounded-full border-2 border-gray-400 
+             transition duration-200 flex-shrink-0
+             group-hover:border-4 group-hover:border-black
+             peer-checked:border-[6px] peer-checked:border-black peer-checked:group-hover:border-[6px]">
+          </span>
+          <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+            Fastest Delivery
+          </span>
+        </label>
+
+        <!-- Distance -->
+        <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+          <input type="radio" name="sort" value="distance" class="peer hidden" />
+          <span class="w-5 h-5 mt-[1px] flex items-center justify-center rounded-full border-2 border-gray-400 
+             transition duration-200 flex-shrink-0
+             group-hover:border-4 group-hover:border-black
+             peer-checked:border-[6px] peer-checked:border-black peer-checked:group-hover:border-[6px]">
+          </span>
+          <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+            Distance
+          </span>
+        </label>
+
+        <!-- Top Rated -->
+        <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+          <input type="radio" name="sort" value="top-rated" class="peer hidden" />
+          <span class="w-5 h-5 mt-[1px] flex items-center justify-center rounded-full border-2 border-gray-400 
+             transition duration-200 flex-shrink-0
+             group-hover:border-4 group-hover:border-black
+             peer-checked:border-[6px] peer-checked:border-black peer-checked:group-hover:border-[6px]">
+          </span>
+          <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+            Top Rated
+          </span>
+        </label>
+      </div>
+
+
+      <!-- now after radia -->
+
+      <h2 class="text-sm font-medium mt-4 ">Quick Filters</h2>
+      <label class="inline-block mt-2 select-none">
+
+        <input type="checkbox" class="peer hidden" />
+
+        <span
+          class="block cursor-pointer text-sm font-medium border border-gray-300 rounded-full text-center py-1 px-4 transition-all duration-200 ease-in-out bg-white text-gray-700 hover:bg-gray-100 hover:scale-105 active:scale-95 peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:hover:bg-black">
+          Ratings 4+
+        </span>
+
+      </label>
+      <label class="inline-block mt-2 select-none">
+
+        <input type="checkbox" class="peer hidden" />
+
+        <span
+          class="block cursor-pointer text-sm font-medium border border-gray-300 rounded-full text-center py-1 px-4 transition-all duration-200 ease-in-out bg-white text-gray-700 hover:bg-gray-100 hover:scale-105 active:scale-95 peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:hover:bg-black">
+          <i class="fa-solid fa-award text-red-700"></i> Super Restaurants
+        </span>
+
+      </label>
+
+
+      <!-- checked boxes section  -->
+
+      <div class="check-section">
+        <h2 class="text-sm font-medium mt-4 ">Offers</h2>
+        <div class="labels space-y-3 mt-3">
+
+          <!-- Free Delivery -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <!-- Hidden native checkbox -->
+            <input type="checkbox" name="offers" value="free-delivery" class="peer hidden" />
+
+            <!-- Custom square -->
+            <span
+              class="w-5 h-5 mt-[1px] flex items-center justify-center rounded border border-gray-400 
+             transition duration-200 flex-shrink-0
+             group-hover:border-2 group-hover:border-black
+             peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:group-hover:border-black peer-checked:[&_svg]:block">
+              <!-- Inner checkmark -->
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+
+            <!-- Label text -->
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Free Delivery
+            </span>
+          </label>
+
+          <!-- Accepts Vouchers -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="offers" value="vouchers" class="peer hidden" />
+            <span
+              class="w-5 h-5 mt-[1px] flex items-center justify-center rounded border border-gray-400 
+             transition duration-200 flex-shrink-0
+             group-hover:border-2 group-hover:border-black
+             peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:group-hover:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white " fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24 ">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Accepts Vouchers
+            </span>
+          </label>
+
+          <!-- Deals -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="offers" value="deals" class="peer hidden" />
+            <span
+              class="w-5 h-5 mt-[1px] flex items-center justify-center rounded border border-gray-400 
+             transition duration-200 flex-shrink-0
+             group-hover:border-2 group-hover:border-black
+             peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:group-hover:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white " fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Deals
+            </span>
+          </label>
+        </div>
+      </div>
+
+
+      <!-- see more cusian search section  -->
+      <div class="cusain-section">
+        <h2 class="text-sm font-medium mt-4 ">cuisines</h2>
+        <div
+          class=" mt-3 search flex items-center border rounded-full text-gray-600 focus-within:text-black focus-within:border px-3 py-1.5 w-full max-w-md ">
+          <i class="fa-solid fa-magnifying-glass mr-2"></i><input type="text" placeholder="Search for cuisines"
+            class="w-full outline-none text-sm" />
+        </div>
+
+        <div id="checklist" class="space-y-3 mt-3">
+
+          <!-- First 9 items (always visible) -->
+          <!-- Item 1: American -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="american" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              American
+            </span>
+          </label>
+
+          <!-- Item 2: BBQ -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="bbq" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              BBQ
+            </span>
+          </label>
+
+          <!-- Item 3: Beverages -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="beverages" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Beverages
+            </span>
+          </label>
+
+          <!-- Item 4: Biryani -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="biryani" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Biryani
+            </span>
+          </label>
+
+          <!-- Item 5: Broast -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="broast" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Broast
+            </span>
+          </label>
+
+
+          <!-- Item 6: Burgers -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="burgers" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Burgers
+            </span>
+          </label>
+
+          <!-- Item 7: Cakes & Bakery -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="cakes-bakery" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Cakes & Bakery
+            </span>
+          </label>
+
+          <!-- Item 8: Chinese -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="chinese" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Chinese
+            </span>
+          </label>
+
+          <!-- Item 9: Continental -->
+          <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+            <input type="checkbox" name="cuisine" value="continental" class="peer hidden" />
+            <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+              <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+              Continental
+            </span>
+          </label>
+
+
+
+          <!-- Repeat same template for Item 2 … Item 9 -->
+
+          <!-- Hidden extra items section -->
+          <!-- These are hidden initially -->
+          <div id="extra-items" class="hidden space-y-3">
+            <!-- Item 10 -->
+            <!-- Item 10: Desserts -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="desserts" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Desserts
+              </span>
+            </label>
+
+            <!-- Item 11: Fast Food -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="fast-food" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Fast Food
+              </span>
+            </label>
+
+            <!-- Item 12: Haleem -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="haleem" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Haleem
+              </span>
+            </label>
+
+            <!-- Item 13: Halwa Puri -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="halwa-puri" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Halwa Puri
+              </span>
+            </label>
+
+            <!-- Item 14: Healthy Food -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="healthy-food" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Healthy Food
+              </span>
+            </label>
+
+            <!-- Item 15: Ice Cream -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="ice-cream" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Ice Cream
+              </span>
+            </label>
+
+            <!-- Item 16: Japanese -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="japanese" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Japanese
+              </span>
+            </label>
+            <!-- Item 17: Karahi & Handi -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="karahi-handi" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Karahi & Handi
+              </span>
+            </label>
+
+            <!-- Item 18: Middle Eastern -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="middle-eastern" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Middle Eastern
+              </span>
+            </label>
+
+            <!-- Item 19: Nihari -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="nihari" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Nihari
+              </span>
+            </label>
+
+            <!-- Item 20: Pakistani -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="pakistani" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Pakistani
+              </span>
+            </label>
+
+            <!-- Item 21: Paratha -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="paratha" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Paratha
+              </span>
+            </label>
+
+            <!-- Item 22: Pasta -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="pasta" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Pasta
+              </span>
+            </label>
+
+            <!-- Item 23: Pizza -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="pizza" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Pizza
+              </span>
+            </label>
+            <!-- Item 24: Steak -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="steak" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Steak
+              </span>
+            </label>
+
+            <!-- Item 25: Tea & Coffee -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="tea-coffee" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Tea & Coffee
+              </span>
+            </label>
+
+            <!-- Item 26: Thai -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="thai" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Thai
+              </span>
+            </label>
+
+            <!-- Item 27: Vegetarian -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="vegetarian" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Vegetarian
+              </span>
+            </label>
+
+            <!-- Item 28: Western -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="western" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Western
+              </span>
+            </label>
+
+            <!-- Item 29: Wraps & Rolls -->
+            <label class="group text-sm flex items-center cursor-pointer space-x-3 w-max select-none">
+              <input type="checkbox" name="cuisine" value="wraps-rolls" class="peer hidden" />
+              <span class="w-5 h-5 flex items-center justify-center rounded border border-gray-400 
+               transition duration-200 flex-shrink-0
+               group-hover:border-2 group-hover:border-black
+               peer-checked:bg-black peer-checked:text-white peer-checked:border-black peer-checked:[&_svg]:block">
+                <svg class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="4"
+                  viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="font-medium text-gray-700 leading-none group-hover:text-black transition duration-200">
+                Wraps & Rolls
+              </span>
+            </label>
+
+
+            <!-- Repeat for Item 11 … Item N -->
+          </div>
+
+          <!-- Toggle button -->
+          <!-- Appears after the 9th item -->
+          <button id="toggle-btn" class="mt-2 text-sm font-medium  block cursor-pointer text-sm font-medium text-center py-1 px-4 transition-all duration-200 ease-in-out bg-white text-gray-700 hover:bg-gray-100 hover:scale-105 active:scale-95 
+">
+            Show More
+          </button>
+        </div>
+      </div>
+      <!-- Price -->
+      <div>
+        <h2 class="text-sm font-medium mt-4 ">Offers</h2>
+        <div class="flex justify-center gap-1">
+          <div class="mt-2  block cursor-pointer text-[10px] md:text-[9px] lg:text-sm font-medium border border-gray-200 text-center py-1 px-5 rounded-full transition-all duration-200 ease-in-out bg-white text-gray-700 hover:bg-gray-100 hover:scale-105 active:scale-95 
+ ">$</div>
+          <div class="mt-2  block cursor-pointer text-[10px] md:text-[9px] lg:text-sm font-medium border border-gray-200 text-center py-1 px-5 rounded-full transition-all duration-200 ease-in-out bg-white text-gray-700 hover:bg-gray-100 hover:scale-105 active:scale-95 
+">$$</div>
+          <div class="mt-2  block cursor-pointer text-[10px] md:text-[9px] lg:text-sm font-medium border border-gray-200 text-center py-1 px-5 rounded-full transition-all duration-200 ease-in-out bg-white text-gray-700 hover:bg-gray-100 hover:scale-105 active:scale-95 
+">$$$</div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <!-- First Slider -->
+    <div class="flex-1 py-4 pl-4 pr-4 lg:pr-6  ">
+      <div id="defaultShopContent">
+        <section data-search-item class="my-8 ">
+
+          <h2 class="text-2xl font-bold mb-4 text-gray-900">Popular Shops</h2>
+          <div class="flex gap-4 snap-x">
+            <!-- Outer wrapper restricted to layout viewport width -->
+            <div class="outer-wrapper relative w-full max-w-[90vw] md:max-w-[65vw] mb-4 sale-section mx-auto">
+
+              <!-- Scroll Navigation Buttons -->
+              <button
+                class="cursor-pointer sale-prev-btn absolute left-0 top-[50%] -translate-y-1/2 z-10 bg-white border border-gray-200 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+                &#10094;
+              </button>
+              <button
+                class="sale-next-btn cursor-pointer absolute right-0 top-[50%] -translate-y-1/2 z-10 bg-white border border-gray-200 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+                &#10095;
+              </button>
+
+              <!-- Card Scroller Viewport Container -->
+              <div class="sale-card-scroller scroll-chain flex overflow-x-auto space-x-3 px-3 h-[110px] items-center"
+                style="-ms-overflow-style: none; scrollbar-width: none;">
+
+                <!-- SHOP 1: Pandamart -->
+                <div data-search-item
+                  class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start min-w-[180px]"
+                  onclick="filterShop('Pandamart')">
+                  <div class="w-20 h-20 relative rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-50">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/qjk4-listing.jpg?width=200&amp;height=200"
+                      alt="Pandamart"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-1">Pandamart</h3>
+                    <span class="text-xs text-gray-400 font-medium mt-0.5">35 min</span>
+                  </div>
+                </div>
+
+                <!-- SHOP 2: Sarhad Vegetables & Fruits -->
+                <div data-search-item
+                  class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start min-w-[180px]"
+                  onclick="filterShop('Sarhad Vegetables & Fruits')">
+                  <div class="w-20 h-20 relative rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-50">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/vwhj-listing.jpg?width=200&height=200"
+                      alt="Sarhad Vegetables & Fruits"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-2 max-w-[120px]">Sarhad
+                      Vegetables & Fruits</h3>
+                    <span class="text-xs text-gray-400 font-medium mt-0.5">10 min</span>
+                  </div>
+                </div>
+
+                <!-- SHOP 3: Vape Union - F7 -->
+                <div data-search-item
+                  class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start min-w-[180px]"
+                  onclick="filterShop('Vape Union – F7')">
+                  <div class="w-20 h-20 relative rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-50">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/t15u-listing.jpg?width=200&amp;height=200"
+                      alt="Vape Union - F7"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-1">Vape Union – F7</h3>
+                    <span class="text-xs text-gray-400 font-medium mt-0.5">30 min</span>
+                  </div>
+                </div>
+
+                <!-- SHOP 4: Al-Fatah -->
+                <div data-search-item
+                  class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start min-w-[180px]">
+                  <div class="w-20 h-20 relative rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-50">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/ikij-listing.jpg?width=200&amp;height=200"
+                      alt="Al-Fatah"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-1">Al-Fatah</h3>
+                    <span class="text-xs text-gray-400 font-medium mt-0.5">40 min</span>
+                  </div>
+                </div>
+
+                <!-- SHOP 5: Med-Cure Pharmacy -->
+                <div data-search-item
+                  class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start min-w-[180px]">
+                  <div class="w-20 h-20 relative rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-50">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/i8j6-listing.jpg?width=200&amp;height=200"
+                      alt="Med-Cure Pharmacy"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-1">Med-Cure Pharmacy</h3>
+                    <span class="text-xs text-gray-400 font-medium mt-0.5">10 min</span>
+                  </div>
+                </div>
+
+                <!-- REPEATED SHops FOR CONTINUOUS CAROUSEL LOOP -->
+
+                <!-- REPEAT 1: Pandamart -->
+                <div data-search-item
+                  class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start min-w-[180px]">
+                  <div class="w-20 h-20 relative rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-50">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/qjk4-listing.jpg?width=200&amp;height=200"
+                      alt="Pandamart"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-1">Pandamart</h3>
+                    <span class="text-xs text-gray-400 font-medium mt-0.5">35 min</span>
+                  </div>
+                </div>
+
+                <!-- REPEAT 2: Sarhad Vegetables & Fruits -->
+                <div data-search-item
+                  class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start min-w-[180px]">
+                  <div class="w-20 h-20 relative rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-50">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/qjk4-listing.jpg?width=200&amp;height=200"
+                      alt="Sarhad Vegetables & Fruits"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-2 max-w-[120px]">Sarhad
+                      Vegetables &...</h3>
+                    <span class="text-xs text-gray-400 font-medium mt-0.5">10 min</span>
+                  </div>
+                </div>
+
+                <!-- REPEAT 3: Vape Union - F7 -->
+                <div data-search-item
+                  class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start min-w-[180px]">
+                  <div class="w-20 h-20 relative rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-50">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/t15u-listing.jpg?width=200&amp;height=200"
+                      alt="Vape Union - F7"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="flex flex-col">
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug line-clamp-1">Vape Union – F7</h3>
+                    <span class="text-xs text-gray-400 font-medium mt-0.5">30 min</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Second Slider -->
+        <section data-search-item class="">
+          <h2 class="text-2xl font-bold mb-4 text-gray-900">Groceries & New Deals</h2>
+          <div class="flex gap-4 snap-x">
+            <!-- Outer wrapper restricted to your layout viewport width -->
+            <div class="outer-wrapper relative w-full max-w-[90vw] md:max-w-[68vw] mb-4 sale-section mx-auto">
+
+              <!-- Scroll Navigation Buttons -->
+              <button
+                class="cursor-pointer sale-prev-btn absolute left-0 top-[40%] -translate-y-1/2 z-10 bg-white border border-gray-200 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+                &#10094;
+              </button>
+              <button
+                class="sale-next-btn cursor-pointer absolute right-0 top-[40%] -translate-y-1/2 z-10 bg-white border border-gray-200 rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-50 text-gray-600 focus:outline-none">
+                &#10095;
+              </button>
+
+              <!-- Card Scroller Viewport Container (Height adjusted for vendor banners & texts) -->
+              <div class="sale-card-scroller scroll-chain flex overflow-x-auto space-x-2 px-3 h-[260px]"
+                style="-ms-overflow-style: none; scrollbar-width: none;">
+
+                <!-- CARD 1: Family Cash & Carry G-10 Markaz -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start"
+                  onclick="filterShop('Family Cash & Carry G-10 M')">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/xdpe-listing.jpg?width=400&amp;height=225"
+                      alt="Family Cash &amp; Carry G-10 Markaz"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Family Cash & Carry G-10 M
+                    </h3>
+                    <span class="text-xs text-gray-500 font-medium">From 20 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 199</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CARD 2: Time out (Jinah Avenue) -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start"
+                  onclick="filterShop('Time out (Jinah Avenue)')">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/fzar-listing.jpg?width=400&height=225"
+                      alt="Family Cash &amp; Carry G-10 Markaz"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                    <span
+                      class="absolute bottom-2 right-2 bg-gray-800/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-xs">
+                      Featured
+                    </span>
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Time out (Jinah Avenue)</h3>
+                    <span class="text-xs text-gray-500 font-medium">From 10 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 199</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CARD 3: Kiani Mart -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start"
+                  onclick="filterShop('Kiani Mart')">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/g9j3-listing.jpg?width=400&amp;height=225"
+                      alt="Kiani Mart"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                    <span
+                      class="absolute bottom-2 right-2 bg-gray-800/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-xs">
+                      Featured
+                    </span>
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Kiani Mart</h3>
+                    <span class="text-xs text-gray-500 font-medium">From 15 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 199</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CARD 4: Shell Select (Parkview) -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/aepu-listing.jpg?width=400&amp;height=225"
+                      alt="Shell Select (Parkview)"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Shell Select (Parkview)</h3>
+                    <span class="text-xs text-gray-500 font-medium">From 10 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 189</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CARD 5: Imran Super Mart -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/s39f-listing.jpg?width=400&amp;height=225"
+                      alt="Imran Super Mart"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Imran Super Mart</h3>
+                    <span class="text-xs text-gray-500 font-medium">From 10 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 189</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CARD 6: Ain Mini Mart -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/yuoh-listing.jpg?width=400&amp;height=225"
+                      alt="Ain Mini Mart"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Ain Mini Mart</h3>
+                    <span class="text-xs text-gray-500 font-medium">From 15 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 189</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CARD 7: Shafique Kayani Super Store -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/cva5-listing.jpg?width=400&amp;height=225"
+                      alt="Shafique Kayani Super Store"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Shafique Kayani Super Store
+                    </h3>
+                    <span class="text-xs text-gray-500 font-medium">From 15 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 199</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CARD 8: Gulshan Cash and Carry -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/ylwh-listing.jpg?width=400&amp;height=225"
+                      alt="Gulshan Cash and Carry"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                    <span
+                      class="absolute bottom-2 right-2 bg-pink-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                      New
+                    </span>
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Gulshan Cash and Carry</h3>
+                    <span class="text-xs text-gray-500 font-medium">From 20 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 199</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- REPEATED CARDS TO ENABLE LOOPING VISUALS -->
+
+                <!-- REPEAT 1: NA Cash & Carry -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/zk4y-listing.jpg?width=400&amp;height=225"
+                      alt="NA Cash &amp; Carry"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">NA Cash &amp; Carry</h3>
+                    <span class="text-xs text-gray-500 font-medium">From 15 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 189</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- REPEAT 2: Emu Grocery -->
+                <div data-search-item
+                  class="flex-shrink-0 w-[220px] cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.01] snap-start">
+                  <div
+                    class="image-wrapper relative rounded-xl overflow-hidden w-full aspect-[16/9] bg-gray-100 flex items-center justify-center shadow-sm">
+                    <img src="https://images.deliveryhero.io/image/fd-pk/LH/tmi4-listing.jpg?width=400&amp;height=225"
+                      alt="Emu Grocery"
+                      class="w-full h-full object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+                  </div>
+                  <div class="mt-3 flex flex-col gap-0.5">
+                    <h3 class="text-sm font-bold text-gray-800 leading-tight line-clamp-1">Emu Grocery</h3>
+                    <span class="text-xs text-gray-500 font-medium">From 10 min</span>
+                    <div class="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-gray-500">
+                      <span class="line-through text-gray-400">Rs. 189</span>
+                      <span class="text-pink-600">Free for first order</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- BACK BUTTON & SHOP PRODUCTS - Place this inside the main content area -->
+      <div id="shopHeader" class="hidden mb-6 w-full">
+        <button onclick="goBackToShopMain()"
+          class="flex items-center gap-2 text-pink-600 font-bold hover:bg-pink-50 px-3 py-2 rounded-lg transition-all active:scale-95 cursor-pointer">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back to Shops</span>
+        </button>
+        <h2 id="selectedShopName" class="text-2xl font-bold mt-4 text-gray-900 border-b border-gray-100 pb-2"></h2>
+      </div>
+
+      <!-- Products container - will be injected dynamically -->
+      <div id="shopProductsContainer"
+        class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 w-full min-h-[200px]">
+        <!-- Products injected dynamically -->
+      </div>
+      <!-- <deal section></deal> -->
+      <div data-search-item class="deal mb-4">
+        <div class="h2 text-3xl font-semibold  py-2 "> Your Daily Deal</div>
+        <div class="h2 text-2xl font-semibold ">
+          <img
+            src="https://images.deliveryhero.io/image/fd-pk/campaign-assets/d74a4b00-582c-11f1-a3e6-f2b96b3b5258/desktop_tile_EnUGoL.png"
+            class="w-68 md:w-78 transform transition-transform duration-300 ease-in-out hover:scale-105" />
+        </div>
+      </div>
+      <!-- grid layout section -->
+      <div data-search-item class="heading text-3xl font-semibold my-4 mt-8">
+        Shop by Store
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  gap-2 md:gap-3 lg:gap-4">
+        <!-- card 1 -->
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/orul-listing.jpg?width=400&amp;height=225"
+              alt="Family Cash &amp; Carry"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Family Cash &amp; Carry G-10 Markaz</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 20 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/xdpe-listing.jpg?width=400&amp;height=225"
+              alt="Time out"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Time out (Jinah Avenue)</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 10 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/iwx0-listing.jpg?width=400&amp;height=225"
+              alt="Kiani Mart"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Kiani Mart</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 15 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/bfby-listing.jpg?width=400&amp;height=225"
+              alt="Shell Select"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Shell Select (Parkview)</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 10 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/s39f-listing.jpg?width=400&height=225"
+              alt="Imran Super Mart"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Imran Super Mart</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 10 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/a135-listing.jpg?width=400&amp;height=225"
+              alt="Ain Mini Mart"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Ain Mini Mart</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 15 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/vwhj-listing.jpg?width=400&amp;height=225"
+              alt="Shafique Kayani Super Store"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Shafique Kayani Super Store</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 15 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/g9j3-listing.jpg?width=400&amp;height=225"
+              alt="Gulshan Cash and Carry"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Gulshan Cash and Carry</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 20 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/cva5-listing.jpg?width=400&amp;height=225"
+              alt="Shafique Kayani Super Store"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Shafique Kayani Super Store</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 15 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/l2xt-listing.jpg?width=400&amp;height=225"
+              alt="Punjab Fresh Fruits &amp; Vegetables Shop"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Punjab Fresh Fruits &amp; Vegetables Shop</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 35 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/qjk4-listing.jpg?width=400&amp;height=225"
+              alt="Pandamart - Blue Area (ISB)"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Pandamart – Blue Area (ISB)</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 30 min</p>
+          <div class="px-1 py-0.5">
+            <span class="bg-pink-100 text-pink-600 text-[10px] font-bold px-1.5 py-0.5 rounded">Pandamart</span>
+          </div>
+          <p class="text-sm text-pink-600 px-1 pb-1 mt-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 169</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/i8j6-listing.jpg?width=400&amp;height=225"
+              alt="Med-Cure Pharmacy"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Med-Cure Pharmacy</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 10 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/aepu-listing.jpg?width=400&amp;height=225"
+              alt="Shell Select (Parkview)"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Shell Select (Parkview)</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 25 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/ylwh-listing.jpg?width=400&amp;height=225"
+              alt="Gulshan Cash and Carry"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Gulshan Cash and Carry</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 25 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/s39f-listing.jpg?width=400&height=225"
+              alt="Imran Super Mart"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Imran Super Mart</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 25 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/yuoh-listing.jpg?width=400&amp;height=225"
+              alt="Ain Mini Mart"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Ain Mini Mart</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 20 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/orul-listing.jpg?width=400&amp;height=225"
+              alt="Family Cash &amp; Carry"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Family Cash &amp; Carry G-10 Markaz</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 20 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/xdpe-listing.jpg?width=400&amp;height=225"
+              alt="Time out"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Time out (Jinah Avenue)</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 10 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/iwx0-listing.jpg?width=400&amp;height=225"
+              alt="Kiani Mart"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Kiani Mart</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 15 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/bfby-listing.jpg?width=400&amp;height=225"
+              alt="Shell Select"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Shell Select (Parkview)</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 10 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/s39f-listing.jpg?width=400&height=225"
+              alt="Imran Super Mart"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Imran Super Mart</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 10 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/a135-listing.jpg?width=400&amp;height=225"
+              alt="Ain Mini Mart"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Ain Mini Mart</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 15 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 189</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/vwhj-listing.jpg?width=400&amp;height=225"
+              alt="Shafique Kayani Super Store"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Shafique Kayani Super Store</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 15 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+        <div data-search-item class="px-1 py-2 hover:shadow-md transition-all duration-200 ease-in-out">
+          <div class="image-wrapper rounded-2xl shadow-sm overflow-hidden">
+            <img src="https://images.deliveryhero.io/image/fd-pk/LH/g9j3-listing.jpg?width=400&amp;height=225"
+              alt="Gulshan Cash and Carry"
+              class="w-full h-88 md:h-40 object-cover transition-transform duration-200 ease-in-out hover:scale-105" />
+          </div>
+          <div class="heading-wrapper flex items-center justify-between">
+            <h3 class="text-md font-bold px-1 py-1 line-clamp-1">Gulshan Cash and Carry</h3>
+          </div>
+          <p class="text-sm text-gray-600 px-1">From 20 min</p>
+          <p class="text-sm text-pink-600 px-1 pb-1">
+            <span class="line-through text-gray-400 mr-1">Rs. 199</span>Free for first order
+          </p>
+        </div>
+
+
+
+      </div>
+
+      <div id="shop-no-results" class="hidden w-full py-20 text-center">
+        <h2 class="text-4xl font-bold text-gray-800 mb-4">Result Not Found!</h2>
+        <p class="text-lg text-gray-500">We couldn't find any items matching your search. Try something else.</p>
+      </div>
+      <!-- cols grid ki div yaha khtm hoi -->
+
+
+
+      <!-- HERE IS THE BACK BUTTON AND LOGIC  -->
+      <!-- BACK BUTTON & SHOP PRODUCTS -->
+
+      <!-- Paragraph sction started         -->
+      <div class="paragraph-section">
+        <div class="paragraph">
+          <div class="h2 text-3xl font-bold my-3 py-1.5 pt-4">Food delivery in Islamabad has never been easier</div>
+          <p class="text-sm text-gray-500 text-justify">Pakistan's capital and a pulsating, energetic and cosmopolitan
+            city, Islamabad enjoys a multicultural and diverse food scene. Thanks to its rapid urbanisation, you can
+            find numerous international chains as well as incredibly popular local and traditional establishments,
+            offering nearly unlimited cuisine options when it comes to dining out. What's even more exciting, food
+            delivery in Islamabad is now made super-easy and convenient. Reason? foodpanda serves across the length and
+            breadth of this largest city of Pakistan, enabling easy delivery from restaurants in Islamabad.</p>
+        </div>
+        <div class="paragraph">
+          <div class="h2 text-3xl font-bold my-3 py-1.5 pt-4">Islamabad food delivery is just what modern fast-paced
+            lifestyles need</div>
+          <p class="text-sm text-gray-500 text-justify">Aside from health reasons, savouring great food could be a
+            wonderful stress-buster! Especially in a thriving metropolis like Islamabad, you would be leading a very
+            busy lifestyle where food always takes a backseat. Late to the office? No time to prepare food for lunch?
+            Lazy to get up on a Sunday morning? Well, these are just a few of the everyday scenarios where you are most
+            likely going to skip your meals. With food delivery in Islamabad, you never have to forgo your food. With
+            our online portal and mobile app, you can quickly choose from hundreds and hundreds of restaurants, cafes,
+            and takeaways in your city and get satisfying, healthy and delicious food right at your doorstep!</p>
+        </div>
+        <div class="paragraph">
+          <div class="h2 text-3xl font-bold my-3 py-1.5 pt-4">What to order from Islamabad restaurants for delivery
+          </div>
+          <p class="text-sm text-gray-500 text-justify">Perhaps, you are a die-hard fan of local delicacies prepared in
+            a traditional way. Angeethi, Andaaz, Al-Nakheel Lebanese Cuisine, and Islamabad Grill are a few of the
+            excellent places you can consider for authentic Pakistani food prepared just like at home. If lucky, you can
+            even snap up our fantastic food deals in Islamabad to save some decent money while indulging to your heart's
+            content. Maybe, you are gathering together with your friends to watch that most awaited cricket match of the
+            year. Why not order some wonderful food, desserts and drinks to spice up the moment? Fish Fingers, Chicken
+            Strips, and Chili Fries from Incantare Cafe & Grill, or Rajasthani Chicken Malai boti with drink and Masala
+            Fish With Naan + Drink from Humpty Dumpty are some of the best-selling options worth a try using our prompt
+            food delivery in Islamabad. From Subway sandwiches to Johnny Rockets burgers, from Sarang Sindhi Cuisine's
+            Chicken Briyani to Big Bites' Chicken Combo, from Fruit Factory's smoothies to Chick Fillet pizzas, our
+            impressive selection of restaurants come handy to suit every taste, mood, and occasion</p>
+        </div>
+        <div class="paragraph">
+          <div class="h2 text-3xl font-bold my-3 py-1.5 pt-4">Famous restaurants for online food delivery in Islamabad
+          </div>
+          <p class="text-sm text-gray-500 text-justify">Looking for the best pizza places in Islamabad? Want to treat
+            your friends to the finest sandwiches in the city? Or simply love to experiment with your food choices or
+            need late night foode delivery in Islamabad? Well, take advantage of these most popular Islamabad food
+            delivery options, favoured by thousands of discerning foodies and casual customers alike.</p>
+        </div>
+        <div class="paragraph">
+          <div class="h2 text-3xl font-bold my-3 py-1.5 pt-4">Top Restaurants of Islamabad include…</div>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i>14th Street Pizza: One
+            of the best places for pizzas In Islamabad </p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i>KFC : Classic and
+            beloved fried chicken </p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i>The New Yorker Pizza –
+            another favourite of the city’s pizza lovers </p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i>McDonald's – needs no
+            introduction and offers something for everyone </p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i> Char Grill Centre(CGC):
+            Comfort food that everyone adores! </p>
+        </div>
+        <div class="paragraph">
+          <div class="h2 text-3xl font-bold my-3 py-1.5 pt-4">Presenting “no-cook Ramzan” only by foodpanda</div>
+          <p class="text-sm text-gray-500 text-justify">Feeling tired? Don’t want to go out in this scorching hot
+            weather? Here comes the solution to your problem. Now order food in Islamabad from your favourite
+            restaurants through foodpanda and make your Ramzan flavorful with bestest Sehri and Iftari deals with free
+            delivery services. foodpanda fulfil your cravings by delivering food at your doorstep.</p>
+        </div>
+        <div class="paragraph">
+          <div class="h2 text-3xl font-bold my-3 py-1.5 pt-4">foodpanda bringing your favourite food to your doorstep!
+          </div>
+          <p class="text-sm text-gray-500 text-justify">foodpanda provides you ease to order through online food
+            delivery in Islamabad. Ordering food becomes easier because foodpanda provides you free delivery with
+            minimum order of just Rs.200/-. Want to have delicious Sehri without going out? Just order through foodpanda
+            anytime. Ramzan is all about food, fasting becomes delightful when scrumptious Iftari delivered within
+            minutes.</p>
+        </div>
+        <div class="paragraph">
+          <div class="h2 text-3xl font-bold my-3 py-1.5 pt-4">Best Ramzan deals – for sehri and iftari available for
+            delivery</div>
+          <p class="text-sm text-gray-500 text-justify pb-2.5">foodpanda giving major discounted deals to the people of
+            Islamabad on Sehri and Iftari. So Islamabadis, don’t waste your time and boost your cravings this Ramzan
+            with foodpanda delivery services without any hassle.</p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i>KFC </p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i>Mcdonalds </p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i>Chaaye Khana</p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i>MChikaChino</p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i> Tuscany Courtyard</p>
+          <p class="text-sm text-gray-500 text-justify"><i class="fa-solid fa-check mr-1.5"></i> Street 1 cafe</p>
+        </div>
+      </div>
+      <!-- ye div hai right side ki  -->
+    </div>
+    <aside
+      class="hidden lg:block lg:w-[280px] lg:flex-shrink-0 sticky lg:top-[110px] lg:h-[calc(100vh-110px)] overflow-y-auto border-l border-gray-200 bg-gray-50 p-4">
+
+      <!-- STATIC EMPTY CART (Visible by default) -->
+      <div id="staticCartContent">
+        <div class="firstblock flex flex-col justify-center items-center py-2">
+          <h2 class="text-center font-bold mb-4">Your Cart</h2>
+          <p class="text-sm">Start adding items to your cart</p>
+        </div>
+
+        <div class="Second-block flex justify-between items-center mt-8">
+          <p class="text-sm py-1 px-2">SubTotal</p>
+          <p class="text-sm py-1 px-2">Rs. 0</p>
+        </div>
+
+        <div class="Second-block flex justify-between items-center mt-8">
+          <div>
+            <p class="text-lg font-semibold px-4">Total <span class="text-xs">(incl. fees and tax)</span></p>
+          </div>
+          <p class="text-sm px-4 font-medium">Rs. 0</p>
+        </div>
+
+        <p class="text-sm px-4 font-medium underline">See Summary</p>
+
+        <div class="text-center mt-6">
+          <button class="bg-gray-200 text-gray-400 font-medium cursor-not-allowed px-4 py-2 w-full rounded-lg">Go to
+            checkout</button>
+        </div>
+      </div>
+
+      <!-- DYNAMIC ACTIVE CART (Hidden by default, filled by JavaScript) -->
+      <div id="dynamicCartContent" class="hidden">
+        <!-- JavaScript will inject the active cart HTML here -->
+      </div>
+
+    </aside>
+  </div>
+
+
+  <!-- languages section -->
+  <div class="  py-6 my-2  lg:mx-12 shadow-sm">
+    <div class="navigation  ">
+      <ul class="grid grid-cols-5 lg:grid-cols-10 justify-items-center justify-center gap-1.5 ">
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">Laos</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">Cambodia</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Myanmar</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">Thailand</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Hong Kong</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Taiwan</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4">Malaysia</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Philippines</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Singapore</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+        <li class="relative pb group cursor-pointer"><span class=" underline underline-offset-4"> Bangladesh</span>
+          <div class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full">
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+  <div class=" px-4 md:px-14 py-6 my-2 shadow-sm grid grid-cols-3 lg:grid-cols-4 ">
+    <div class="col-span-full lg:col-span-1 text-center lg:text-left px-2 py-1 mt-6 lg:mt-0 order-4 lg:order-first">
+      &copy;&nbsp;foodpanda
+    </div>
+    <!-- Column 1 -->
+    <div class="px-2 py-1">
+      <ul class="justify-items-start justify-center space-y-3">
+
+        <li class="relative pb cursor-pointer group underline underline-offset-5">
+          <span
+            class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+            Press
+          </span>
+        </li>
+
+        <li class="relative pb cursor-pointer group underline underline-offset-5">
+          <span
+            class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+            pandapay Terms and Conditions
+          </span>
+        </li>
+
+        <li class="relative pb cursor-pointer group underline underline-offset-5">
+          <span
+            class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+            Security
+          </span>
+        </li>
+
+        <li class="relative pb cursor-pointer group underline underline-offset-5">
+          <span
+            class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+            Careers
+          </span>
+        </li>
+
+        <li class="relative pb cursor-pointer group underline underline-offset-5">
+          <span
+            class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+            Cashback Terms and Conditions
+          </span>
+        </li>
+
+        <li class="relative pb cursor-pointer group underline underline-offset-5">
+          <span
+            class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+            Partner with Us
+          </span>
+        </li>
+
+        <li class="relative pb cursor-pointer group underline underline-offset-5">
+          <span
+            class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+            pandapro - Monthly Subscription Programme
+          </span>
+        </li>
+
+        <li class="relative pb cursor-pointer group underline underline-offset-5">
+          <span
+            class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+            Areas delivered in Karachi
+          </span>
+        </li>
+
+      </ul>
+    </div>
+    <!-- Column 2 -->
+    <div class="px-2 py-1">
+      <div class="px-2 py-1">
+        <ul class="justify-items-start justify-center space-y-3">
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Help Center
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Terms and Conditions
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Download foodpanda Apps
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Suggest a Restaurant
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              All cuisines
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              All cities
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              foodpanda Home Chef
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Areas delivered in Lahore
+            </span>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+    <!-- Column 3 -->
+    <div class="px-2 py-1">
+      <div class="px-2 py-1">
+        <ul class="justify-items-start justify-center space-y-3">
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Refunds with pandapay
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Privacy policy
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Human rights policy
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Corporate Customer
+            </span>
+          </li>
+
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              foodpanda Magazine
+            </span>
+          </li>
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              pandamart Grocery Delivery
+            </span>
+          </li>
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Become an Affiliate
+            </span>
+          </li>
+          <li class="relative pb cursor-pointer group underline underline-offset-5">
+            <span
+              class="font-semibold bg-gradient-to-r from-black to-black bg-[length:0%_3px] bg-no-repeat bg-left-bottom transition-[background-size] duration-300 group-hover:bg-[length:100%_3px] pb-[3px]">
+              Areas in Islamabad
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- last end logos -->
+  <div class=" px-4 md:px-14 pt-2  flex justify-between align-center w-[100%]">
+    <div class="div grid grid-cols-2 object-cover">
+      <div
+        class="img w-[14vh] h-[2vh] md:w-[16vh] md:h-[4vh] lg:w-[20vh] lg:h-[6vh] mt-2 hover:bg-gray-100 flex items-center object-cover border-r ">
+        <img src="src/images/logo.png" />
+      </div>
+      <div
+        class="img w-[14vh] h-[2vh] md:w-[16vh] md:h-[5vh] lg:w-[20vh] lg:h-[6vh] mt-2 hover:bg-gray-100 flex items-center object-cover justify-center">
+        <img src="src/images/delivery-hero.jpg" class="lg:h-[10vh]" />
+      </div>
+    </div>
+    <div class="div grid grid-cols-2 object-cover flex justify-end gap-1.5">
+      <div class="img  mt-2 hover:bg-gray-100 flex items-center object-cover"><i
+          class="fa-brands fa-instagram text-[2vh] lg:text-[4vh]"></i></div>
+      <div class="img  mt-2 hover:bg-gray-100 flex items-center object-cover"><i
+          class="fa-brands fa-facebook text-[2vh] lg:text-[4vh]"></i></div>
+    </div>
+  </div>
+  <!-- Mobile Checkout Button (appears only when cart has items) -->
+  <div id="mobileCheckoutWrapper" class="fixed bottom-4 right-4 z-50 hidden lg:hidden">
+    <button id="mobileCheckoutBtn"
+      class="bg-pink-600 text-white rounded-full px-4 py-3 shadow-lg flex items-center gap-2 hover:bg-pink-700 transition">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span id="mobileCartCount" class="text-sm font-bold">0</span>
+      <span>Go to Cart</span>
+    </button>
+  </div>
+
+  <script src="src/app.js"></script>
+    <script src="src/search-core.js"></script>
+  <script src="src/form.js"></script>
+  <script src="src/orders.js"></script>
+ <script src="src/productsDb.js"></script>
+<script src="src/cart.js"></script>
+<script src="src/filter.js"></script> 
+
+
+  <script src="src/productDetail.js"></script>
+<script>
+    // =============================================================
+    // 1. CART CONSTANTS (the actual cart data now lives in src/cart.js /
+    //    localStorage under 'fp_cart' — this page just renders it)
+    // =============================================================
+    const DELIVERY_FEE = 0;
+    const SERVICE_FEE = 19.99;
+    const CONTAINER_CHARGES = 40;
+    const DISCOUNT = 0;
+
+    // =============================================================
+    // 2. RENDER (reads from window.FPCart, the single shared cart)
+    // =============================================================
+    window.renderCart = function () {
+        const cart = window.FPCart ? window.FPCart.getCart() : [];
+        const staticCartContent = document.getElementById('staticCartContent');
+        const dynamicCartContent = document.getElementById('dynamicCartContent');
+        const mobileWrapper = document.getElementById('mobileCheckoutWrapper');
+        const mobileBtn = document.getElementById('mobileCheckoutBtn');
+        const mobileCartCount = document.getElementById('mobileCartCount');
+
+        if (cart.length === 0) {
+            if (staticCartContent) staticCartContent.style.display = 'block';
+            if (dynamicCartContent) dynamicCartContent.style.display = 'none';
+            if (mobileWrapper) mobileWrapper.classList.add('hidden');
+            return;
+        }
+
+        if (staticCartContent) staticCartContent.style.display = 'none';
+        if (dynamicCartContent) dynamicCartContent.style.display = 'block';
+        if (mobileWrapper) mobileWrapper.classList.remove('hidden');
+        
+        // Update mobile cart count
+        if (mobileCartCount) {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            mobileCartCount.textContent = totalItems;
+        }
+
+        let html = `
+<div class="flex flex-col justify-start items-start py-2 w-full">
+  <div class="w-full flex justify-start items-center gap-2 mb-4 border-b border-gray-200 pb-2">
+    <i class="fa-solid fa-arrow-right-arrow-left text-gray-400"></i>
+    <span class="text-xs text-gray-600">Standard (30 - 45 mins)</span>
+  </div>
+  <h2 class="font-bold mb-4 text-sm text-center w-full">Your order from Shop</h2>
+  <div id="cartItemsContainer" class="w-full space-y-2 mb-4 max-h-[210px] overflow-y-auto pr-1">
+`;
+
+        let subtotal = 0;
+        cart.forEach(item => {
+            const totalPrice = item.price * item.quantity;
+            const totalOldPrice = item.oldPrice ? item.oldPrice * item.quantity : 0;
+            subtotal += totalPrice;
+            html += `
+  <div class="flex gap-3 items-start border-b border-gray-200 pb-3 mb-2 w-full">
+    <div class="relative w-14 h-14 flex-shrink-0 mt-1">
+      <img src="${item.image}" class="w-full h-full object-contain rounded-md bg-gray-50" alt="${item.name}">
+      <span class="absolute -top-1 -left-1 bg-pink-100 text-pink-600 text-[10px] px-1.5 py-0.5 rounded-full border border-pink-200">Offer</span>
+    </div>
+    <div class="flex-1">
+      <div class="flex justify-between items-start">
+        <div>
+          <p class="text-sm font-medium text-gray-800 line-clamp-2 leading-tight">${item.name}</p>
+        </div>
+        <div class="text-right">
+          <p class="text-sm font-bold text-pink-600">Rs. ${totalPrice.toFixed(2)}</p>
+          ${item.oldPrice ? `<p class="text-[10px] text-gray-400 line-through">Rs. ${totalOldPrice.toFixed(2)}</p>` : ''}
+        </div>
+      </div>
+      <div class="flex items-center border border-gray-200 rounded-full w-28 mt-2 justify-between px-1 py-0.5 bg-white">
+        <button class="w-6 h-6 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-full dec-qty" data-id="${item.id}">-</button>
+        <span class="text-sm font-semibold text-gray-800 px-1">${item.quantity}</span>
+        <button class="w-6 h-6 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-full inc-qty" data-id="${item.id}">+</button>
+      </div>
+    </div>
+  </div>
+`;
+        });
+
+        let delivery = DELIVERY_FEE;
+        let serviceFee = SERVICE_FEE;
+        let containerCharges = CONTAINER_CHARGES;
+        let total = subtotal + delivery + serviceFee + containerCharges - DISCOUNT;
+
+        html += `</div>`;
+        html += `
+<div class="w-full bg-gray-50 p-3 rounded-lg space-y-2 text-xs">
+  <div class="flex justify-between"><span class="text-gray-600">Subtotal</span> <span class="text-gray-800 font-medium">Rs. ${subtotal.toFixed(2)}</span></div>
+  <div class="flex justify-between"><span class="text-gray-600">Standard delivery</span> <span class="text-pink-600 font-medium">Rs. ${delivery.toFixed(2)} <span class="text-gray-800">Free</span></span></div>
+  <div class="flex justify-between"><span class="text-gray-600">Service fee</span> <span class="text-gray-800 font-medium">Rs. ${serviceFee.toFixed(2)}</span></div>
+  <div class="flex justify-between"><span class="text-gray-600">Container charges</span> <span class="text-gray-800 font-medium">Rs. ${containerCharges.toFixed(2)}</span></div>
+  ${DISCOUNT > 0 ? `
+    <div class="flex justify-between"><span class="text-gray-600">Discount</span> <span class="text-pink-600 font-medium">- Rs. ${DISCOUNT.toFixed(2)}</span></div>
+  ` : ''}
+</div>
+<div class="mt-4 space-y-2 w-full">
+  <p class="text-[10px] text-gray-500 flex items-center gap-1"><i class="fa-solid fa-wand-magic-sparkles text-pink-500"></i> You've got free delivery for your first order</p>
+  <div class="flex justify-between items-center border-t border-gray-200 pt-2">
+    <div>
+      <p class="text-sm font-bold text-gray-900">Total <span class="text-[10px] font-normal text-gray-500">(incl. fees and tax)</span></p>
+      <p class="text-xs text-pink-600 cursor-pointer hover:underline">See summary</p>
+    </div>
+    <div class="text-right">
+      <p class="text-base font-bold text-pink-600">Rs. ${total.toFixed(2)}</p>
+      ${DISCOUNT > 0 ? `<p class="text-[10px] text-gray-400 line-through">Rs. ${(total + DISCOUNT).toFixed(2)}</p>` : ''}
+    </div>
+  </div>
+  <button id="goToCheckoutBtn" class="w-full bg-pink-600 text-white font-bold py-2.5 rounded-lg hover:bg-pink-700 transition">Go to checkout</button>
+</div>
+`;
+
+        dynamicCartContent.innerHTML = html;
+
+        document.querySelectorAll('#dynamicCartContent .inc-qty').forEach(btn => {
+            btn.onclick = function () {
+                window.FPCart.updateQuantity(this.getAttribute('data-id'), 1);
+            };
+        });
+        document.querySelectorAll('#dynamicCartContent .dec-qty').forEach(btn => {
+            btn.onclick = function () {
+                window.FPCart.updateQuantity(this.getAttribute('data-id'), -1);
+            };
+        });
+
+        const checkoutBtn = document.getElementById('goToCheckoutBtn');
+        if (checkoutBtn) {
+            checkoutBtn.onclick = function () {
+                window.location.href = 'checkout.html';
+            };
+        }
+
+        // Attach mobile checkout button
+        if (mobileBtn) {
+            mobileBtn.onclick = function () {
+                window.location.href = 'checkout.html';
+            };
+        }
+    };
+
+    // Redraw this page's sidebar any time the shared cart changes
+    // (add-to-cart-btn clicks are handled globally by src/cart.js)
+    window.addEventListener('fp-cart-updated', window.renderCart);
+
+    // =============================================================
+    // FIXED: FILTER SHOP FUNCTION - Index3 style layout with proper grid
+    // =============================================================
+    window.filterShop = function (shopName) {
+        console.log('🔍 filterShop called with:', shopName);
+
+        // Hide default content AND all sections that should be hidden
+        const defaultContent = document.getElementById('defaultShopContent');
+        if (defaultContent) defaultContent.style.display = 'none';
+
+        // Hide additional sections
+        const dealSection = document.querySelector('.deal');
+        if (dealSection) dealSection.style.display = 'none';
+
+        const headingSection = document.querySelector('.heading.text-3xl.font-semibold.my-4.mt-8');
+        if (headingSection) headingSection.style.display = 'none';
+
+        // Hide the grid layout section
+        const gridSection = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4');
+        if (gridSection) gridSection.style.display = 'none';
+
+        // Hide all paragraph sections
+        const paragraphSection = document.querySelector('.paragraph-section');
+        if (paragraphSection) paragraphSection.style.display = 'none';
+
+        // Hide the "Shop by Store" heading text
+        const shopByStoreHeading = document.querySelector('.heading.text-3xl.font-semibold.my-4.mt-8');
+        if (shopByStoreHeading) shopByStoreHeading.style.display = 'none';
+
+        // Show shop header with BACK BUTTON at the top
+        const shopHeader = document.getElementById('shopHeader');
+        const shopProductsContainer = document.getElementById('shopProductsContainer');
+        const noResults = document.getElementById('shop-no-results');
+        const title = document.getElementById('selectedShopName');
+
+        shopHeader.classList.remove('hidden');
+        shopHeader.style.display = 'block';
+        title.textContent = `Products from ${shopName}`;
+
+        // Show products container
+        shopProductsContainer.classList.remove('hidden');
+        shopProductsContainer.classList.add('grid');
+        shopProductsContainer.classList.add('grid-cols-1', 'sm:grid-cols-2', 'lg:grid-cols-3');
+        shopProductsContainer.classList.add('gap-4', 'md:gap-6');
+        shopProductsContainer.classList.add('w-full');
+        shopProductsContainer.style.display = 'grid';
+        shopProductsContainer.style.width = '100%';
+        shopProductsContainer.style.minHeight = '200px';
+
+        // Filter productsDB by shop
+        const filteredProducts = productsDB.filter(item => item?.shop === shopName);
+
+        if (filteredProducts.length === 0) {
+            noResults.classList.remove('hidden');
+            shopProductsContainer.innerHTML = '';
+            return;
+        } else {
+            noResults.classList.add('hidden');
+        }
+
+        // Generate product cards
+        let html = '';
+        filteredProducts.forEach(item => {
+            const hasValidData = item && item.id && item.name && item.price && item.image;
+            if (!hasValidData) return;
+
+            const offerBadge = item.offer
+                ? `<span class="absolute top-2 left-2 bg-pink-100 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full border border-pink-200">
+               <i class="fa-solid fa-award mr-1"></i>${item.offer}
+             </span>`
+                : '';
+
+            html += `
+        <div class="relative p-2 bg-white rounded-xl border border-gray-100 hover:shadow-md transition-all duration-200 group w-full">
+          <div class="image-wrapper rounded-xl shadow-sm overflow-hidden h-44 bg-gray-50 relative">
+            <img src="${item.image}" alt="${item.name}" 
+                 class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"/>
+            ${offerBadge}
+            <button class="add-to-cart-btn absolute bottom-2 right-2 bg-pink-600 text-white rounded-full w-8 h-8 flex items-center justify-center shadow-md hover:bg-pink-700 transition-colors cursor-pointer"
+                    data-id="${item.id}"
+                    data-name="${item.name}"
+                    data-price="${item.price}"
+                    data-old-price="${item.originalPrice || 0}"
+                    data-image="${item.image}">
+              <i class="fa-solid fa-plus text-xs"></i>
+            </button>
+          </div> 
+          <div class="p-2">
+            <div class="flex items-center justify-between mt-1">
+              <h3 class="text-sm font-bold text-gray-900 line-clamp-1">${item.name}</h3>
+              <p class="text-[10px] font-bold text-gray-600">
+                <i class="fa-solid fa-star text-yellow-500"></i> ${item.rating || '4.5'}
+              </p>
+            </div>
+            <p class="text-[11px] text-gray-500 line-clamp-2 mt-1">${item.description || 'Fresh and high quality'}</p>
+            
+            <div class="flex items-center justify-between mt-2">
+              <div>
+                <p class="text-sm font-bold text-gray-900">Rs. ${item.price}</p>
+                ${item.originalPrice ? `<p class="text-[10px] text-gray-400 line-through">Rs. ${item.originalPrice}</p>` : ''}
+              </div>
+              ${item.offer ? `<span class="text-[10px] text-pink-600 font-semibold">Save ${Math.round((1 - item.price / item.originalPrice) * 100)}%</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+        });
+
+        shopProductsContainer.innerHTML = html;
+
+        // NOTE: add-to-cart-btn clicks (including these dynamically created shop cards)
+        // are now handled globally by src/cart.js via event delegation on document,
+        // so no manual per-button listener is attached here anymore.
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // =============================================================
+    // FIXED: GO BACK FUNCTION - Restore all sections
+    // =============================================================
+    window.goBackToShopMain = function () {
+        const defaultContent = document.getElementById('defaultShopContent');
+        const shopHeader = document.getElementById('shopHeader');
+        const shopProductsContainer = document.getElementById('shopProductsContainer');
+        const noResults = document.getElementById('shop-no-results');
+
+        // Hide shop header
+        shopHeader.classList.add('hidden');
+        shopHeader.style.display = 'none';
+
+        // Hide products container and remove grid classes
+        shopProductsContainer.classList.add('hidden');
+        shopProductsContainer.classList.remove('grid', 'grid-cols-1', 'sm:grid-cols-2', 'lg:grid-cols-3', 'gap-4', 'md:gap-6', 'w-full');
+        shopProductsContainer.style.display = 'none';
+        shopProductsContainer.style.width = '';
+        shopProductsContainer.style.minHeight = '';
+
+        // Hide no results
+        noResults.classList.add('hidden');
+
+        // Show default content
+        if (defaultContent) defaultContent.style.display = 'block';
+
+        // Show all hidden sections
+        const dealSection = document.querySelector('.deal');
+        if (dealSection) dealSection.style.display = 'block';
+
+        const headingSection = document.querySelector('.heading.text-3xl.font-semibold.my-4.mt-8');
+        if (headingSection) headingSection.style.display = 'block';
+
+        const gridSection = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4');
+        if (gridSection) {
+            gridSection.style.display = 'grid';
+            // Also ensure grid sections maintain proper layout
+            gridSection.classList.add('grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-4');
+        }
+
+        const paragraphSection = document.querySelector('.paragraph-section');
+        if (paragraphSection) paragraphSection.style.display = 'block';
+
+        const shopByStoreHeading = document.querySelector('.heading.text-3xl.font-semibold.my-4.mt-8');
+        if (shopByStoreHeading) shopByStoreHeading.style.display = 'block';
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // =============================================================
+    // 5. DOM READY - Fix initial layout issues
+    // =============================================================
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log('🚀 DOM Ready - Initializing');
+
+        // Get elements for debugging
+        const mobileWrapper = document.getElementById('mobileCheckoutWrapper');
+        const mobileBtn = document.getElementById('mobileCheckoutBtn');
+        const mobileCartCount = document.getElementById('mobileCartCount');
+        
+        console.log('🔍 Mobile wrapper found:', !!mobileWrapper);
+        console.log('🔍 Mobile button found:', !!mobileBtn);
+        console.log('🔍 Mobile cart count found:', !!mobileCartCount);
+
+        // Fix initial layout - ensure proper width and no horizontal scroll
+        const mainContainer = document.querySelector('.Main-container');
+        if (mainContainer) {
+            mainContainer.style.maxWidth = '1440px';
+            mainContainer.style.margin = '0 auto';
+            mainContainer.style.width = '100%';
+        }
+
+        // Ensure filter sidebar doesn't cause overflow
+        const filterSidebar = document.querySelector('.hidden.lg\\:block.lg\\:w-64');
+        if (filterSidebar) {
+            filterSidebar.style.flexShrink = '0';
+            filterSidebar.style.width = '260px';
+        }
+
+        // Ensure main content doesn't overflow
+        const mainContent = document.querySelector('.flex-1.py-4.pl-4');
+        if (mainContent) {
+            mainContent.style.minWidth = '0';
+            mainContent.style.width = '100%';
+        }
+
+        // Fix grid section initial layout
+        const gridSection = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4');
+        if (gridSection) {
+            gridSection.style.width = '100%';
+            gridSection.style.gridTemplateColumns = 'repeat(auto-fill, minmax(220px, 1fr))';
+        }
+
+        // Initialize cart
+        window.renderCart();
+        console.log('✅ Initialization complete');
+    });
+
+    // Fix resize handler for responsive layout
+    window.addEventListener('resize', function () {
+        // Ensure grid maintains proper layout on resize
+        const gridSection = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4');
+        if (gridSection && gridSection.style.display !== 'none') {
+            gridSection.style.gridTemplateColumns = 'repeat(auto-fill, minmax(220px, 1fr))';
+        }
+    });
+</script>
+
+
+
+<!-- MOBILE STICKY CHECKOUT BUTTON -->
+<div id="mobileCheckoutWrapper" class="fixed bottom-4 right-4 z-50 lg:hidden hidden">
+    <button id="mobileCheckoutBtn" 
+            class="bg-pink-600 text-white rounded-full px-4 py-3 shadow-lg flex items-center gap-2 hover:bg-pink-700 transition">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="mobileCartCount" class="text-sm font-bold">0</span>
+        <span>Go to Cart</span>
+    </button>
+</div>
+
+</body>
+
+</html>
